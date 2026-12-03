@@ -1,0 +1,23 @@
+{
+  "name": "shanghuotai-8-0-ai-ops",
+  "description": "8.0 AI 运营中心 · 上货台双平台自动运营系统 · 结构化源码与交付快照（不含数据库/密钥/编译产物）",
+  "sources": [
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\app", "dest": "A-桌面主程序/app" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\docs", "dest": "A-桌面主程序/docs" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\hooks", "dest": "A-桌面主程序/hooks" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\微信小店自建上货台", "dest": "B-微信小店适配器" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\抖店研究", "dest": "C-抖店研究与规则库" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台7.0调查-20261109", "dest": "D-调查报告与交付证据" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台7.0-P0-20261109\\dev\\ops", "dest": "E-P0开发副本参考/ops" },
+    { "path": "I:\\DSHHome\\skills\\github-project-push", "dest": "F-工具链/github-project-push" }
+  ],
+  "files": [
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\run.pyw", "dest": "A-桌面主程序/run.pyw" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\打包.cmd", "dest": "A-桌面主程序/打包.cmd" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\上货台.spec", "dest": "A-桌面主程序/上货台.spec" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\说明.md", "dest": "A-桌面主程序/说明.md" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\launch_collect_browser.py", "dest": "A-桌面主程序/launch_collect_browser.py" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台\\tests_selftest.py", "dest": "A-桌面主程序/tests_selftest.py" },
+    { "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\上货台7.0-P0-20261109\\.gitignore", "dest": "E-P0开发副本参考/gitignore.txt" }
+  ]
+}

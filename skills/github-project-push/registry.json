@@ -1,0 +1,147 @@
+{
+  "_readme": "github-project-push 版本化同步登记表。projects 以注册表 key 索引；每次 sync.ps1 成功后回写 last_version / last_sha / last_sync / history。跨会话靠本文件落盘记住状态，不靠会话记忆。",
+  "versioning": {
+    "scheme": "vN（N 从 1 递增，取 max(registry.last_version, 远端已有 tag 最大 N) + 1）",
+    "changelog": "仓库根 CHANGELOG.md：每次同步在顶部追加一条（tag / 时间 / 说明 / 变更文件表 / 密钥终检 / 基线 commit），第三方 AI 直接读它即可看全部改动记录",
+    "tag": "每个版本打一个 annotated tag vN 并 push",
+    "history": "绝不清空 .git、绝不 force push；每次 = 远端历史之上的一个新 commit",
+    "trigger": "主人说「这套系统要上传 GitHub」= 登记；此后每次对话收尾前必须跑一次 sync.ps1 把本轮改动作为一个新版本推上去",
+    "assembly": "复用 push.ps1 -DryRun 完成排除 / 脱敏 / 密钥终检，产物铺进持久工作树，不重复造轮子"
+  },
+  "projects": {
+    "shanghuotai-8-0-ai-ops": {
+      "repo": "sunxiaohu66322/shanghuotai-8-0-ai-ops",
+      "owner": "sunxiaohu66322",
+      "name": "shanghuotai-8-0-ai-ops",
+      "visibility": "public",
+      "manifest": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\8.0-GitHub上传清单.json",
+      "root_docs": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\8.0-GitHub仓库根文档",
+      "work_tree": "D:\\DSH_Cache\\cache\\tmp\\ghpush-8.0-staging",
+      "registered_at": "2026-11-11T15:31:00+08:00",
+      "last_version": 6,
+      "last_sha": "7ae5ed63a2234b76b19cebd7e153de965b42d75d",
+      "last_sync": "2026-11-13T17:43:46.2545561+08:00",
+      "history": [
+        {
+          "version": 1,
+          "tag": "v1",
+          "sha": "b5ab36398e296a0b12d8883cc408e072afda5abf",
+          "time": "2026-11-11 15:49:14 +08:00",
+          "note": "8.0 每日自动运营：browser_ops/dy_daily_patrol 真实巡店、engine/schema/config/tab_ops 升级；新增 github-project-push 版本化同步系统（reg",
+          "changed": 13,
+          "baseline": "35efb6d0586c91716ce0db66217211fbe71953c9"
+        },
+        {
+          "version": 2,
+          "tag": "v2",
+          "sha": "df6490adf74434214164643a4f8d7fabd991f5bf",
+          "time": "2026-11-11 15:52:29 +08:00",
+          "note": "版本化系统收尾：CHANGELOG/VERSIONS 累积保护、运行态登记表排除防无限刷版、_bak 备份目录硬排除、note 放宽",
+          "changed": 2,
+          "baseline": "b5ab36398e296a0b12d8883cc408e072afda5abf"
+        },
+        {
+          "version": 3,
+          "tag": "v3",
+          "sha": "196e0c6b5c1957e35a574fed079f8ba1da4450b5",
+          "time": "2026-11-11 15:57:06 +08:00",
+          "note": "第三方入口定稿：README §0 与 llms.txt 顶部加入 CHANGELOG/VERSIONS 版本记录入口；CHANGELOG 头部加 raw CDN 缓存提示；SKILL 补入口常驻与权威读法",
+          "changed": 4,
+          "baseline": "df6490adf74434214164643a4f8d7fabd991f5bf"
+        },
+        {
+          "version": 4,
+          "tag": "v4",
+          "sha": "a2b6038c456dd17afe57514a02309a3a43bdf4a1",
+          "time": "2026-11-12 20:45:01 +08:00",
+          "note": "P0.3.1 真实同步：微信两店全量分页(700/143) + ops_sync_state 新鲜度(抖店3846标历史14.2天) + 首页/卡片/桌面三店7字段 + 10项测试14/14",
+          "changed": 10,
+          "baseline": "196e0c6b5c1957e35a574fed079f8ba1da4450b5"
+        },
+        {
+          "version": 5,
+          "tag": "v5",
+          "sha": "e1362ca8e695b6a648f7056306c588b0dd1c2f16",
+          "time": "2026-11-12 21:32:48 +08:00",
+          "note": "P0.3.6 新手可用：8.0 首页顶部新增『今天照着做』店主操作层（4行：货状态/报活动/视频挂链/卖了多少，可勾选记忆），系统自检7字段折叠下移并标注『你不用管』；新增独立自包含 HTML 说明页；engine.py py_compile + 真起9192 HTTP回读7断言全绿 + 首页/模块2 双截图验收",
+          "changed": 20,
+          "baseline": "a2b6038c456dd17afe57514a02309a3a43bdf4a1"
+        },
+        {
+          "version": 6,
+          "tag": "v6",
+          "sha": "7ae5ed63a2234b76b19cebd7e153de965b42d75d",
+          "time": "2026-11-13 17:43:46 +08:00",
+          "note": "8.0 数据包统一命名：新增 app/packlabel.py（日期+第N批+筛选前/后，历史包诚实短名，只写 display_name 不动 pack_code）；导入与精筛收口自动命名；v3_packs 统一 default 最新口径，3.0/4.0/5.5/发布/2.0/商品库/本地链路下拉全部显示友好名并默认选",
+          "changed": 12,
+          "baseline": "e1362ca8e695b6a648f7056306c588b0dd1c2f16"
+        }
+      ]
+    },
+    "writerx-hermes-architecture": {
+      "repo": "sunxiaohu66322/writerx-hermes-architecture",
+      "owner": "sunxiaohu66322",
+      "name": "writerx-hermes-architecture",
+      "visibility": "public",
+      "manifest": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\WriterX-GitHub上传清单.json",
+      "root_docs": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\WriterX-GitHub仓库根文档",
+      "work_tree": "D:\\DSH_Cache\\cache\\tmp\\ghpush-writerx-hermes-wt",
+      "registered_at": "2026-11-11T16:41:18.6739353+08:00",
+      "last_version": 4,
+      "last_sha": "9e954623d04f18a5bb91547c8b89897fba86f1af",
+      "last_sync": "2026-11-14T03:50:19.2112152+08:00",
+      "history": [
+        {
+          "version": 1,
+          "tag": "v1",
+          "sha": "938d477423842e366233c6e111e223eea8a13818",
+          "time": "2026-11-11 16:43:05 +08:00",
+          "note": "初始版：WriterX Hermes 改编版架构快照 47 文件 + 仓库根六件套 + 自包含单文件包 + 开场话术 + 版本记录，供外部 AI 看全貌并指导升级",
+          "changed": 5,
+          "baseline": "bf69ea4e986f7f536e2e039c5adf920007ad0284"
+        },
+        {
+          "version": 2,
+          "tag": "v2",
+          "sha": "9f73b3215126704b2776c4e7472e8297f2f435b1",
+          "time": "2026-11-13 00:14:10 +08:00",
+          "note": "v2 刷新：D层 cordis.patch.yml 670行/63id 脱敏重建、@local 插件3→6 补10个关键源码、新增V2更新说明与运行态目录登记；A/B 签名件未改；密钥/排除/串台终检0命中",
+          "changed": 23,
+          "baseline": "938d477423842e366233c6e111e223eea8a13818"
+        },
+        {
+          "version": 3,
+          "tag": "v3",
+          "sha": "a7afee28b9485d17f3288ba1e19af7bf6610ac64",
+          "time": "2026-11-13 22:57:30 +08:00",
+          "note": "v3：界面四块改造（18步阶段条/候选采用闸门/工序台进度灯/取证按问题取）+ 长会话两件套移植（graph-memory + dsh-session-shift，独立记忆库）+ 插件市场调研31条/50插件体检/两插件改哪里备忘/需求单原文；4文件node --check rc=0、书稿6/6哈希不变、取证第6章25",
+          "changed": 6,
+          "baseline": "9f73b3215126704b2776c4e7472e8297f2f435b1"
+        },
+        {
+          "version": 4,
+          "tag": "v4",
+          "sha": "9e954623d04f18a5bb91547c8b89897fba86f1af",
+          "time": "2026-11-14 03:50:19 +08:00",
+          "note": "v4：AI配图→本地图片资料包三包改造（面板/后端/轮播）+4条本地路由+frames三方同构；node --check全0、书稿6/6哈希不变；真机未验",
+          "changed": 7,
+          "baseline": "a7afee28b9485d17f3288ba1e19af7bf6610ac64"
+        }
+      ]
+    },
+    "douyin-kb-workshop": {
+      "repo": "sunxiaohu66322/douyin-kb-workshop",
+      "owner": "sunxiaohu66322",
+      "name": "douyin-kb-workshop",
+      "visibility": "public",
+      "manifest": "D:\\DSH_Cache\\cache\\tmp\\douyin-kb-bundle-20261111\\bundle.json",
+      "root_docs": "D:\\DSH_Cache\\cache\\tmp\\douyin-kb-bundle-20261111\\仓库根文档",
+      "work_tree": "D:\\DSH_Cache\\cache\\tmp\\ghpush-douyin-kb-workshop",
+      "registered_at": "2026-11-11T17:05:48.6981473+08:00",
+      "last_version": 0,
+      "last_sha": "",
+      "last_sync": "",
+      "history": []
+    }
+  }
+}

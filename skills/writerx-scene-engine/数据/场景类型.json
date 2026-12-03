@@ -1,0 +1,461 @@
+{
+  "schema": 1,
+  "说明": "18 类场景 = 什么场合。用于识别原文/规划时该在哪里落笔，并给调度器做第一层过滤。 ｜ v3：新骨架（时限边缘/慵懒漂流/献祭展演/中心展台/物化交割/失语凝视）已挂载到对应场景。",
+  "硬约束": "所有人物一律成年且自愿。涉及无意识、迷醉、年龄不明设定的类别一律不收（解包资产中 3 款含未成年设定的模板已排除，内容不取）。",
+  "类别": [
+    {
+      "id": "kiss",
+      "name": "亲吻",
+      "识别点": "任何嘴唇接触，包括轻吻、深吻、舌吻、被堵住嘴",
+      "关键词": [
+        "吻",
+        "亲",
+        "唇",
+        "舌尖",
+        "吮",
+        "堵住嘴"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "dialogue",
+        "gaze_sweep",
+        "interrupt",
+        "ladder_dialogue",
+        "object",
+        "slow_mo"
+      ],
+      "公开度": "可公开"
+    },
+    {
+      "id": "touch",
+      "name": "触碰",
+      "识别点": "非嘴唇的主动接触：手、手腕、后颈、腰、膝、脚踝、衣摆",
+      "关键词": [
+        "碰",
+        "摸",
+        "扣住",
+        "捏",
+        "擦过",
+        "按住"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "daily_action",
+        "gaze_sweep",
+        "object",
+        "slow_mo",
+        "three_fold",
+        "dialogue",
+        "interrupt"
+      ],
+      "公开度": "可公开"
+    },
+    {
+      "id": "embrace",
+      "name": "怀抱",
+      "识别点": "一方坐在另一方怀里、被搂着、贴在一起",
+      "关键词": [
+        "怀里",
+        "搂",
+        "抱住",
+        "靠着",
+        "贴"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "dialogue",
+        "double_line",
+        "object",
+        "three_fold",
+        "gaze_sweep",
+        "ladder_dialogue"
+      ],
+      "公开度": "半公开"
+    },
+    {
+      "id": "bath",
+      "name": "洗浴",
+      "识别点": "同浴、沐浴、清洗身体或私处",
+      "关键词": [
+        "洗",
+        "浴",
+        "热水",
+        "雾气",
+        "擦"
+      ],
+      "默认档": 2,
+      "可用骨架": [
+        "edge_of_time",
+        "gaze_sweep",
+        "lazy_drift",
+        "object",
+        "pov_switch",
+        "slow_mo"
+      ],
+      "公开度": "私密"
+    },
+    {
+      "id": "dress",
+      "name": "换装",
+      "识别点": "更衣、穿衣、脱衣、整理内衣与丝袜",
+      "关键词": [
+        "换",
+        "脱",
+        "穿",
+        "拉链",
+        "扣子",
+        "裙",
+        "丝袜"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "conseq_first",
+        "gaze_sweep",
+        "object",
+        "slow_mo",
+        "witness"
+      ],
+      "公开度": "半公开"
+    },
+    {
+      "id": "massage",
+      "name": "按摩",
+      "识别点": "有明确的揉按手法与受力部位（区别于普通抚摸）",
+      "关键词": [
+        "按摩",
+        "揉",
+        "按",
+        "推",
+        "精油",
+        "肩背"
+      ],
+      "默认档": 2,
+      "可用骨架": [
+        "dialogue",
+        "gaze_sweep",
+        "slow_mo",
+        "three_fold",
+        "interrupt"
+      ],
+      "公开度": "私密"
+    },
+    {
+      "id": "tipsy",
+      "name": "微醺",
+      "识别点": "饮酒后意识清醒但防线松动，仍能自主决定",
+      "关键词": [
+        "酒",
+        "醉",
+        "脸红",
+        "上头",
+        "杯子"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "dialogue",
+        "mirror",
+        "object",
+        "interrupt",
+        "ladder_dialogue",
+        "double_line"
+      ],
+      "公开度": "半公开"
+    },
+    {
+      "id": "bed_share",
+      "name": "同床",
+      "识别点": "同一张床、同一被褥、相邻而卧",
+      "关键词": [
+        "床",
+        "被子",
+        "枕",
+        "并排",
+        "背对"
+      ],
+      "默认档": 2,
+      "可用骨架": [
+        "aftermath",
+        "group_still",
+        "lazy_drift",
+        "slow_mo",
+        "three_fold",
+        "dialogue",
+        "gaze_sweep"
+      ],
+      "公开度": "私密"
+    },
+    {
+      "id": "peek",
+      "name": "窥看",
+      "识别点": "一方看见另一方未察觉的状态（换衣、洗澡、睡姿）",
+      "关键词": [
+        "看见",
+        "偷看",
+        "瞥见",
+        "门缝",
+        "镜子"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "center_stage",
+        "commodity",
+        "conseq_first",
+        "gaze_sweep",
+        "object",
+        "witness"
+      ],
+      "公开度": "半公开"
+    },
+    {
+      "id": "public_secret",
+      "name": "公开隐秘",
+      "识别点": "有第三方在场，桌下/屏下的那条线别人不知道",
+      "关键词": [
+        "桌下",
+        "旁边",
+        "桌上",
+        "客人",
+        "开会"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "center_stage",
+        "commodity",
+        "crosscut",
+        "dialogue",
+        "double_line",
+        "edge_of_time",
+        "gaze_sweep",
+        "interrupt",
+        "object",
+        "offering"
+      ],
+      "公开度": "公开"
+    },
+    {
+      "id": "tension",
+      "name": "张力对峙",
+      "识别点": "没有身体接触，但一句台词或一个眼神撑起整场",
+      "关键词": [
+        "看着",
+        "停住",
+        "没说",
+        "沉默",
+        "对视"
+      ],
+      "默认档": 0,
+      "可用骨架": [
+        "daily_action",
+        "dialogue",
+        "double_line",
+        "edge_of_time",
+        "ladder_dialogue",
+        "mirror",
+        "object",
+        "witness",
+        "gaze_sweep",
+        "conseq_first",
+        "interrupt",
+        "group_still"
+      ],
+      "公开度": "可公开"
+    },
+    {
+      "id": "private_contact",
+      "name": "私密接触",
+      "识别点": "已进入私密空间，有实质身体接触但未到插入",
+      "关键词": [
+        "胸口",
+        "腿",
+        "裙下",
+        "内衣",
+        "手伸进去"
+      ],
+      "默认档": 2,
+      "可用骨架": [
+        "edge_of_time",
+        "gaze_sweep",
+        "ladder_dialogue",
+        "lazy_drift",
+        "mute_gaze",
+        "object",
+        "pov_switch",
+        "slow_mo",
+        "three_fold"
+      ],
+      "公开度": "私密"
+    },
+    {
+      "id": "roleplay",
+      "name": "模仿扮演",
+      "识别点": "刻意扮演某个身份/场景（师生、上司下属、医患）",
+      "关键词": [
+        "扮演",
+        "装作",
+        "叫我",
+        "老师",
+        "老板"
+      ],
+      "默认档": 2,
+      "可用骨架": [
+        "command_chain",
+        "dialogue",
+        "ladder_dialogue",
+        "mirror",
+        "gaze_sweep",
+        "double_line"
+      ],
+      "公开度": "私密"
+    },
+    {
+      "id": "feeding",
+      "name": "喂食",
+      "识别点": "互相喂食、共用一个杯子/餐具、舔手指",
+      "关键词": [
+        "喂",
+        "尝",
+        "舔",
+        "咬一口",
+        "同一杯"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "daily_action",
+        "dialogue",
+        "ladder_dialogue",
+        "object"
+      ],
+      "公开度": "半公开"
+    },
+    {
+      "id": "share_warmth",
+      "name": "共享体温",
+      "识别点": "取暖、借外套、披衣服、贴背",
+      "关键词": [
+        "冷",
+        "暖",
+        "外套",
+        "披",
+        "贴着"
+      ],
+      "默认档": 1,
+      "可用骨架": [
+        "object",
+        "three_fold",
+        "daily_action",
+        "dialogue",
+        "gaze_sweep"
+      ],
+      "公开度": "可公开"
+    },
+    {
+      "id": "after_wash",
+      "name": "洗后",
+      "识别点": "刚洗完澡的状态（湿发、浴袍、水汽、味道）",
+      "关键词": [
+        "湿",
+        "头发",
+        "浴袍",
+        "毛巾",
+        "水汽"
+      ],
+      "默认档": 2,
+      "可用骨架": [
+        "conseq_first",
+        "slow_mo",
+        "witness",
+        "dialogue",
+        "object",
+        "gaze_sweep",
+        "mirror"
+      ],
+      "公开度": "私密"
+    },
+    {
+      "id": "full",
+      "name": "完整场面",
+      "识别点": "有进入、有过程、有结束的完整亲密场面",
+      "关键词": [
+        "进",
+        "抽",
+        "顶",
+        "到底",
+        "出来"
+      ],
+      "默认档": 2,
+      "可用骨架": [
+        "center_stage",
+        "commodity",
+        "edge_of_time",
+        "lazy_drift",
+        "mute_gaze",
+        "offering",
+        "pov_switch",
+        "rotation",
+        "slow_mo",
+        "three_fold",
+        "double_line",
+        "ladder_dialogue",
+        "aftermath",
+        "command_chain",
+        "daily_action",
+        "witness",
+        "conseq_first",
+        "mirror"
+      ],
+      "公开度": "私密",
+      "v9备注": "v9：原白名单 10 个里没有 double_line/ladder_dialogue/aftermath/command_chain/daily_action，导致「伴侣立场」「支配深度」两根轴在完整场面里永远推不动（实测绿帽/红帽全落回 lazy_drift）。已补齐。"
+    },
+    {
+      "id": "command",
+      "name": "权力场面",
+      "识别点": "命令与服从、束缚、惩戒、羞辱与臣服，双方自愿",
+      "关键词": [
+        "命令",
+        "跪下",
+        "不许",
+        "听话",
+        "绑",
+        "打"
+      ],
+      "默认档": 3,
+      "可用骨架": [
+        "center_stage",
+        "command_chain",
+        "commodity",
+        "mirror",
+        "mute_gaze",
+        "offering",
+        "rotation"
+      ],
+      "公开度": "私密"
+    },
+    {
+      "id": "status_display",
+      "name": "身份展示",
+      "识别点": "通过物件、空间、他人反应交代一个人的身份、财富或权力，本身没有性意味，但可为后续场景铺底",
+      "关键词": [
+        "宅子",
+        "车",
+        "表",
+        "定制",
+        "套房",
+        "礼物",
+        "仆人",
+        "排场"
+      ],
+      "默认档": 0,
+      "可用骨架": [
+        "center_stage",
+        "commodity",
+        "conseq_first",
+        "gaze_sweep",
+        "group_still",
+        "object",
+        "offering"
+      ],
+      "公开度": "可公开",
+      "备注": "用户明确要求：氛围镜也可用于正戏（体现身份财富），能提升解释力且不占篇幅"
+    }
+  ]
+}

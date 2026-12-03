@@ -1,0 +1,14 @@
+{
+  "_comment": "WriterX 专用 brain-bridge（隔离改造版）。WTX 已拥有独立 skills 目录，本份只服务 WhiteX；DSH 共享区那份保持原样。只指 WriterX 自己的记忆根。完整检索请用 wx-memory。",
+  "version": 2,
+  "isolated": true,
+  "sources": {
+    "memory": { "label": "WriterX 对话/偏好记忆", "path": "F:/Users/Administrator/Documents/WriterX/记忆/03-对话胶囊", "kind": "capsule-tree", "globs": ["**/*.md"], "skipDirs": ["archive","trash","__pycache__"] },
+    "vault": { "label": "WriterX 作品库", "path": "F:/Users/Administrator/Documents/WriterX/作品", "kind": "writerx-books", "glob": "**/*.md", "skipDirs": ["backup","归档","导出","imports",".hermes-tmp",".hermes","node_modules"], "maxFileBytes": 2097152 },
+    "vaultAiHub": { "label": "WriterX 记忆知识层", "path": "F:/Users/Administrator/Documents/WriterX/记忆", "kind": "writerx-notes", "glob": "**/*.md", "skipDirs": ["_系统","__pycache__"] },
+    "vicky": { "label": "WriterX 小号 Wiki", "path": "F:/Users/Administrator/Documents/WriterX/记忆/04-Wiki", "kind": "writerx-wiki", "glob": "**/*.md", "skipDirs": [".full","__pycache__"] }
+  },
+  "defaults": { "limit": 10, "snippetChars": 200, "context": 40, "maxScanFiles": 8000 },
+  "writeTarget": { "dir": "F:/Users/Administrator/Documents/WriterX/记忆/03-对话胶囊", "bridgeIndex": "F:/Users/Administrator/Documents/WriterX/记忆/00-索引/L1-索引.md" },
+  "confine": { "allowRoots": ["F:/Users/Administrator/Documents/WriterX", "F:/Users/Administrator/AppData/Roaming/WriterX Hermes/dsh-home"], "note": "越出这两个根视为 DSH 记忆，不得引用。" }
+}

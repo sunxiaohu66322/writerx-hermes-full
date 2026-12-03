@@ -1,0 +1,106 @@
+{
+  "cores": [
+    {
+      "id": "文风核心_v1.md",
+      "name": "文风核心_v1",
+      "title": "文风核心 v1",
+      "file": "文风核心_v1.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\core\\文风核心_v1.md",
+      "bytes": 3067,
+      "chars": 3067,
+      "version": "a56a271a-11021700",
+      "mtime": "2026-11-02 17:00:12"
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "soushu2025.com@青魔冷枪-1",
+      "name": "soushu2025.com@青魔冷枪-1",
+      "title": "soushu2025.com@青魔冷枪-1 · 文风处方",
+      "file": "soushu2025.com@青魔冷枪-1.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\prescriptions\\soushu2025.com@青魔冷枪-1.md",
+      "bytes": 1535,
+      "chars": 1535,
+      "version": "67fe2e13-11021703",
+      "mtime": "2026-11-02 17:03:39"
+    },
+    {
+      "id": "山形依旧枕寒流",
+      "name": "山形依旧枕寒流",
+      "title": "山形依旧枕寒流 · 文风处方",
+      "file": "山形依旧枕寒流.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\prescriptions\\山形依旧枕寒流.md",
+      "bytes": 938,
+      "chars": 938,
+      "version": "b67e899c-11021703",
+      "mtime": "2026-11-02 17:03:39"
+    },
+    {
+      "id": "美利坚财富人生",
+      "name": "美利坚财富人生",
+      "title": "美利坚财富人生 · 文风处方",
+      "file": "美利坚财富人生.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\prescriptions\\美利坚财富人生.md",
+      "bytes": 938,
+      "chars": 938,
+      "version": "9101f8f1-11021703",
+      "mtime": "2026-11-02 17:03:39"
+    },
+    {
+      "id": "诸天调制模式-庆余年",
+      "name": "诸天调制模式-庆余年",
+      "title": "诸天调制模式-庆余年 · 文风处方",
+      "file": "诸天调制模式-庆余年.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\prescriptions\\诸天调制模式-庆余年.md",
+      "bytes": 1458,
+      "chars": 1458,
+      "version": "6fd7fb7f-11021703",
+      "mtime": "2026-11-02 17:03:39"
+    },
+    {
+      "id": "财阀的母狗们",
+      "name": "财阀的母狗们",
+      "title": "财阀的母狗们 · 文风处方",
+      "file": "财阀的母狗们.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\prescriptions\\财阀的母狗们.md",
+      "bytes": 1424,
+      "chars": 1424,
+      "version": "17c195d2-11021703",
+      "mtime": "2026-11-02 17:03:39"
+    },
+    {
+      "id": "赘婿的荣耀",
+      "name": "赘婿的荣耀",
+      "title": "赘婿的荣耀 · 文风处方",
+      "file": "赘婿的荣耀.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\prescriptions\\赘婿的荣耀.md",
+      "bytes": 930,
+      "chars": 930,
+      "version": "8e02dd32-11021703",
+      "mtime": "2026-11-02 17:03:39"
+    },
+    {
+      "id": "青魔冷枪-01",
+      "name": "青魔冷枪-01",
+      "title": "青魔冷枪-01 · 文风处方",
+      "file": "青魔冷枪-01.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\prescriptions\\青魔冷枪-01.md",
+      "bytes": 1655,
+      "chars": 1655,
+      "version": "6446cc43-11021703",
+      "mtime": "2026-11-02 17:03:39"
+    },
+    {
+      "id": "青魔冷枪-02",
+      "name": "青魔冷枪-02",
+      "title": "青魔冷枪-02 · 文风处方",
+      "file": "青魔冷枪-02.md",
+      "path": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\FleshOut开源化\\fleshout-open\\data\\styles\\prescriptions\\青魔冷枪-02.md",
+      "bytes": 1655,
+      "chars": 1655,
+      "version": "48857b8b-11021703",
+      "mtime": "2026-11-02 17:03:39"
+    }
+  ],
+  "scanned_at": "2026-11-11 11:22:53"
+}

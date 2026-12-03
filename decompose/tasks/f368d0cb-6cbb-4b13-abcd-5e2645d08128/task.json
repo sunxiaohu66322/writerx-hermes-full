@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "analysis": {
+    "version": 3,
+    "profile": "long",
+    "complete": true,
+    "retainSource": true,
+    "methodHash": "af00946d8eae962f9a7a3acabc05983af208c266830f03feb120b979a5a8bf1e",
+    "reportKeys": [
+      "report",
+      "methods",
+      "pace",
+      "emotion",
+      "style",
+      "transfer"
+    ],
+    "evidenceCount": 35,
+    "quality": "checked",
+    "sourceRetained": true
+  },
+  "taskId": "f368d0cb-6cbb-4b13-abcd-5e2645d08128",
+  "taskKey": "8e6772cb7cbc29fc874c8ae0b4a1831b3554dd346ac13c185157a0ac714cbb8e",
+  "sessionId": "session-52effec9-9a64-4ff4-b38a-6246dde151d0",
+  "workspaceRoot": "G:\\Users\\Administrator\\Documents\\WriterX\\作品\\魔枪-0b8057c4-4b41-4cd3-a9cc-1cb856f0f7dd",
+  "materialId": "material_a5964ae4-7aba-4770-b22b-0767b05f3984",
+  "materialHash": "1fccc660579fc1015bec9035a88021fc9743723686c0c6b29e05fdb3e77a77e1",
+  "title": "soushu2025.com@青魔冷枪合集[搜书吧]",
+  "model": {
+    "provider": "dsh",
+    "model": "command/deepseek/deepseek-v4.1-flash"
+  },
+  "accountOwner": {
+    "accountId": "888",
+    "accountEpoch": 1,
+    "hubOrigin": "https://hub.writerx.top"
+  },
+  "executionEpoch": 2,
+  "status": "completed",
+  "stage": "拆书完成",
+  "batchCount": 1,
+  "completedBatches": 1,
+  "completedReportKeys": [],
+  "createdAt": 1794157732354,
+  "updatedAt": 1794159456636,
+  "modelChangeHistory": [
+    {
+      "from": {
+        "provider": "hub",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "to": {
+        "provider": "dsh",
+        "model": "command/deepseek/deepseek-v4.1-flash"
+      },
+      "at": 1794157997928,
+      "completedBatches": 0
+    }
+  ],
+  "outputPaths": {
+    "report": "参考/拆书报告_soushu2025.com@青魔冷枪合集[搜书吧]__f368d0cb-6cbb-4b13-abcd-5e2645d08128.md",
+    "emotion": "对标/soushu2025.com@青魔冷枪合集[搜书吧]/拆解版本/f368d0cb-6cbb-4b13-abcd-5e2645d08128/情绪模块.md",
+    "pace": "对标/soushu2025.com@青魔冷枪合集[搜书吧]/拆解版本/f368d0cb-6cbb-4b13-abcd-5e2645d08128/节奏.md",
+    "style": "对标/soushu2025.com@青魔冷枪合集[搜书吧]/拆解版本/f368d0cb-6cbb-4b13-abcd-5e2645d08128/文风.md",
+    "methods": "对标/soushu2025.com@青魔冷枪合集[搜书吧]/拆解版本/f368d0cb-6cbb-4b13-abcd-5e2645d08128/手法库.md",
+    "transfer": "对标/soushu2025.com@青魔冷枪合集[搜书吧]/拆解版本/f368d0cb-6cbb-4b13-abcd-5e2645d08128/仿写参考.md",
+    "sources": "对标/soushu2025.com@青魔冷枪合集[搜书吧]/拆解版本/f368d0cb-6cbb-4b13-abcd-5e2645d08128/来源与范围.md",
+    "notes": [
+      "对标/soushu2025.com@青魔冷枪合集[搜书吧]/拆解版本/f368d0cb-6cbb-4b13-abcd-5e2645d08128/来源与范围.md"
+    ]
+  }
+}

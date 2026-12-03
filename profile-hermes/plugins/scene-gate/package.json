@@ -1,0 +1,16 @@
+{
+  "name": "@local/dsh-scene-gate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "荤场章施工图闸门：被标记为荤场章的正文，没有 scene9136 施工图就不许落笔",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js"
+  ],
+  "license": "UNLICENSED"
+}

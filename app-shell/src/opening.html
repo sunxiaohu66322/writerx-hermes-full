@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:" />
+  <meta name="color-scheme" content="light dark" />
+  <script src="login-theme.js"></script>
+  <title>正在启动 WriterX Hermes</title>
+  <style>
+    :root {
+      --bg: #f5f2eb; --bg-2: #ebe5d9; --ink: #172033; --soft: #667085; --accent: #3778d4;
+      --glow: rgba(55, 120, 212, .20); --glyph: 43, 58, 85; --glyph-lit: #2f6fca; --edge: 55, 120, 212;
+    }
+    :root[data-theme='dark'] {
+      --bg: #0b0f16; --bg-2: #121a27; --ink: #edf2fa; --soft: #8f9bad; --accent: #6ea8f2;
+      --glow: rgba(74, 139, 226, .30); --glyph: 150, 176, 218; --glyph-lit: #8cc0ff; --edge: 140, 192, 255;
+    }
+    * { box-sizing: border-box; }
+    /* The page itself is transparent: the overlay sits on the window's own
+       surface, and the reveal opens a hole in the scene onto it. */
+    html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+    body { color: var(--ink); font-family: "Segoe UI Variable Text", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; user-select: none; }
+    .layer { position: fixed; inset: 0; }
+    #scene { background: radial-gradient(ellipse at 50% 42%, var(--bg-2), var(--bg) 62%); }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .dragbar { position: fixed; inset: 0 0 auto; height: env(titlebar-area-height, 40px); -webkit-app-region: drag; z-index: 5; }
+    #halo { position: absolute; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 62%); pointer-events: none; }
+    #logo { position: absolute; width: 132px; height: 132px; margin: -66px 0 0 -66px; filter: drop-shadow(0 14px 24px rgba(10, 18, 31, .28)); }
+    #copy { position: absolute; left: 24px; right: 24px; text-align: center; }
+    h1 { margin: 0; font: 650 46px/1.1 "Iowan Old Style", "Noto Serif SC", "Songti SC", Georgia, serif; letter-spacing: -.03em; }
+    #glint { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #fff, var(--accent) 40%, transparent 70%); box-shadow: 0 0 18px 6px var(--glow); opacity: 0; }
+    .stage-row { margin-top: 18px; min-height: 24px; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+    #caret { display: inline-block; width: 1px; height: 15px; margin-left: 3px; vertical-align: -2px; background: var(--accent); }
+    .meta { margin-top: 8px; font-size: 12px; color: var(--soft); }
+    #elapsed { margin-left: 14px; font-variant-numeric: tabular-nums; letter-spacing: .04em; opacity: .8; }
+    #slow-note { max-width: 460px; margin: 18px auto 0; color: var(--soft); font-size: 12px; line-height: 1.65; opacity: 0; transition: opacity 280ms ease; }
+    #slow-note.visible { opacity: 1; }
+    #edition { position: absolute; right: 28px; bottom: 22px; font: 11px/1 "Segoe UI Variable Text", sans-serif; letter-spacing: .12em; color: var(--soft); opacity: .6; }
+    #progress, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #fly { position: fixed; left: 0; top: 0; width: 132px; height: 132px; transform-origin: 0 0; pointer-events: none; visibility: hidden; }
+    :root[data-still] #caret, :root[data-still] #glint { display: none; }
+  </style>
+</head>
+<body>
+  <div class="dragbar" aria-hidden="true"></div>
+  <main id="scene" class="layer">
+    <div id="halo" aria-hidden="true"></div>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <svg id="logo" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="wx-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b0b"/><stop offset=".55" stop-color="#1a1a1a"/><stop offset="1" stop-color="#333"/></linearGradient></defs><rect x="64" y="64" width="896" height="896" rx="212" fill="url(#wx-tile)"/><rect x="70" y="70" width="884" height="884" rx="206" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="12"/><path d="M268 372 372 668 484 428 596 668 700 372" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/><rect x="746" y="366" width="44" height="306" rx="22" fill="#fff" opacity=".92"/></svg>
+    <section id="copy" aria-labelledby="product-title">
+      <h1 id="product-title">WriterX Hermes</h1><span id="glint" aria-hidden="true"></span>
+      <div class="stage-row"><span id="stage" aria-hidden="true"></span><span id="caret" aria-hidden="true"></span><span id="stage-full" class="sr-only" role="status" aria-live="polite">正在准备写作环境</span></div>
+      <div class="meta"><span id="detail">正在整理本地写作组件，请稍候。</span><span id="elapsed">00:00</span></div>
+      <p id="slow-note">首次启动或系统正在检查新安装的文件时，可能需要更久。你的书稿与设置不会受到影响。</p>
+    </section>
+    <div id="progress" role="progressbar" aria-label="启动进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <span id="edition" aria-hidden="true">HERMES DESKTOP</span>
+  </main>
+  <canvas id="fx" class="layer" aria-hidden="true"></canvas>
+  <svg id="fly" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="wx-tile-fly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b0b"/><stop offset=".55" stop-color="#1a1a1a"/><stop offset="1" stop-color="#333"/></linearGradient></defs><rect x="64" y="64" width="896" height="896" rx="212" fill="url(#wx-tile-fly)"/><rect x="70" y="70" width="884" height="884" rx="206" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="12"/><path d="M268 372 372 668 484 428 596 668 700 372" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/><rect x="746" y="366" width="44" height="306" rx="22" fill="#fff" opacity=".92"/></svg>
+  <script src="opening-timeline.js"></script>
+  <script src="opening-scene.js"></script>
+  <script src="opening.js"></script>
+</body>
+</html>

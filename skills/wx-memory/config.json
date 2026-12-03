@@ -1,0 +1,56 @@
+{
+  "_comment": "wx-memory 小号记忆系统数据源登记表。只允许指向 WriterX 自己的目录与它自己的 graph-memory 库；严禁出现 DSH 主记忆库、DSH 家目录、主人主知识库、跨工具历史归档服务等 DSH 侧路径。改路径只改本文件。",
+  "version": 1,
+  "writerxRoot": "F:/Users/Administrator/Documents/WriterX",
+  "wtxHome": "F:/Users/Administrator/AppData/Roaming/WriterX Hermes/dsh-home",
+  "sources": {
+    "index": {
+      "label": "记忆总索引",
+      "path": "F:/Users/Administrator/Documents/WriterX/记忆/00-索引",
+      "globs": ["**/*.md"]
+    },
+    "global": {
+      "label": "全局创作控制（技法/流程/文风/禁则）",
+      "paths": [
+        "F:/Users/Administrator/Documents/WriterX/创作控制",
+        "F:/Users/Administrator/Documents/WriterX/记忆/01-全局"
+      ],
+      "globs": ["**/*.md"]
+    },
+    "books": {
+      "label": "书层（每本书的设定/大纲/故事/参考/本项目记录）",
+      "root": "F:/Users/Administrator/Documents/WriterX/作品",
+      "globs": ["**/*.md"],
+      "skipDirs": ["backup", "归档", "导出", "imports", ".hermes-tmp", "node_modules", "__pycache__", "trash"],
+      "idFile": ".hermes/project.json",
+      "note": "每本书由 .hermes/project.json 的 id 认身份；目录名带 uuid。记忆按书分区，但 search --scope all 跨书互通。"
+    },
+    "wiki": {
+      "label": "小号 Wiki（提炼词条 + 书卡）",
+      "paths": [
+        "F:/Users/Administrator/Documents/WriterX/记忆/04-Wiki",
+        "F:/Users/Administrator/Documents/WriterX/记忆/02-书卡"
+      ],
+      "globs": ["**/*.md"]
+    },
+    "capsules": {
+      "label": "对话胶囊（graph-memory 自有库，只读）",
+      "db": "F:/Users/Administrator/AppData/Roaming/WriterX Hermes/dsh-home/graph-memory/graph-memory.db",
+      "note": "WhiteX 自己跑出来的会话胶囊；只读接入，绝不写回，绝不碰 DSH 侧的编程记忆库。"
+    }
+  },
+  "defaults": {
+    "limit": 10,
+    "snippetChars": 180,
+    "context": 1,
+    "maxScanFiles": 8000,
+    "maxFileBytes": 2097152
+  },
+  "confine": {
+    "allowRoots": [
+      "F:/Users/Administrator/Documents/WriterX",
+      "F:/Users/Administrator/AppData/Roaming/WriterX Hermes/dsh-home"
+    ],
+    "note": "任何解析后的路径越出这两个根，一律拒绝。这是「不让 WhiteX 读到 DSH 记忆」的硬闸门。"
+  }
+}

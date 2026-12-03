@@ -1,0 +1,227 @@
+[
+  {
+    "at": 1794157734964,
+    "model": {
+      "provider": "hub",
+      "model": "deepseek-v4.1-flash-free"
+    },
+    "phase": "mapping",
+    "action": "failed",
+    "code": "MODEL_AUTH",
+    "attempt": 1,
+    "transportAttempt": 1,
+    "unit": "unit:1:scenes,methods,language,attraction,sourceTerms,limitations",
+    "durationMs": 2161,
+    "failureCode": "AUTH",
+    "httpStatus": 403,
+    "textCharacters": 0,
+    "reasoningCharacters": 0,
+    "chunkCount": 0
+  },
+  {
+    "at": 1794158297259,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "mapping",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 1,
+    "transportAttempt": 1,
+    "unit": "unit:1:scenes,methods,language,attraction,sourceTerms,limitations",
+    "durationMs": 299239,
+    "textCharacters": 25236,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794158323489,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "mapping",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 2,
+    "transportAttempt": 1,
+    "unit": "unit:1:sourceTerms",
+    "durationMs": 25863,
+    "textCharacters": 199,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794158351304,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "mapping",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 3,
+    "transportAttempt": 1,
+    "unit": "unit:1:sourceTerms",
+    "durationMs": 27447,
+    "textCharacters": 198,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794158586352,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "reviewing",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 3,
+    "transportAttempt": 1,
+    "unit": "review:1",
+    "durationMs": 234731,
+    "textCharacters": 1528,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794158725443,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "mapping",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 4,
+    "transportAttempt": 1,
+    "unit": "unit:1:scenes",
+    "durationMs": 138737,
+    "textCharacters": 14102,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794158754551,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "mapping",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 5,
+    "transportAttempt": 1,
+    "unit": "unit:1:methods",
+    "durationMs": 28750,
+    "textCharacters": 3766,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794158771663,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "reviewing",
+    "action": "aborted",
+    "code": "TASK_ABORTED",
+    "attempt": 5,
+    "transportAttempt": 1,
+    "unit": "review:1",
+    "failureCode": "ABORTED"
+  },
+  {
+    "at": 1794159006184,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "reviewing",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 5,
+    "transportAttempt": 1,
+    "unit": "review:1",
+    "durationMs": 159781,
+    "textCharacters": 822,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794159117314,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "mapping",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 6,
+    "transportAttempt": 1,
+    "unit": "unit:1:scenes",
+    "durationMs": 110656,
+    "textCharacters": 12852,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794159146492,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "mapping",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 7,
+    "transportAttempt": 1,
+    "unit": "unit:1:methods",
+    "durationMs": 28768,
+    "textCharacters": 3770,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794159339071,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "reviewing",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 7,
+    "transportAttempt": 1,
+    "unit": "review:1",
+    "durationMs": 192131,
+    "textCharacters": 443,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794159375755,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "mapping",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 8,
+    "transportAttempt": 1,
+    "unit": "unit:1:methods",
+    "durationMs": 36301,
+    "textCharacters": 3877,
+    "finishKind": "stop"
+  },
+  {
+    "at": 1794159455599,
+    "model": {
+      "provider": "dsh",
+      "model": "command/deepseek/deepseek-v4.1-flash"
+    },
+    "phase": "reviewing",
+    "action": "succeeded",
+    "code": "MODEL_OK",
+    "attempt": 8,
+    "transportAttempt": 1,
+    "unit": "review:1",
+    "durationMs": 79519,
+    "textCharacters": 109,
+    "finishKind": "stop"
+  }
+]

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'" />
+  <meta name="color-scheme" content="light dark" />
+  <script src="login-theme.js"></script>
+  <title>登录 WriterX</title>
+  <style>
+    /* WriterX's login look (mzai settings.css .authm + tokens.css), light and
+       dark by the IN-APP preference (login-theme.js stamps data-theme on
+       <html> before first paint): white 400px card, 44px controls, 10px radii,
+       accent blue. The window is frameless: the top strip drags, the OS
+       controls sit at its right (the shell paints them on this palette). */
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --text-2: #55555c;
+      --muted: #a1a1aa;
+      --placeholder: #a4a4ab;
+      --border: #dcdcdf;
+      --row-hover: #f2f2f4;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --on-accent: #ffffff;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --shadow: 0 18px 50px rgba(17, 17, 19, 0.12);
+      --ring: rgba(37, 99, 235, 0.14);
+    }
+    :root[data-theme='dark'] {
+      --bg: #111113;
+      --card: #1d1d20;
+      --text: #ededf0;
+      --text-2: #a6a6ae;
+      --muted: #6b6b73;
+      --placeholder: #6b6b73;
+      --border: #333338;
+      --row-hover: #26262b;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --on-accent: #111113;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+      --ring: rgba(96, 165, 250, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .dragbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(titlebar-area-height, 40px);
+      -webkit-app-region: drag;
+      user-select: none;
+    }
+    .card {
+      position: relative;
+      width: 400px;
+      max-width: calc(100vw - 48px);
+      padding: 34px 36px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .logo { width: 44px; height: 44px; border-radius: 12px; display: block; }
+    .title { margin-top: 12px; font-size: 19px; font-weight: 600; letter-spacing: 0.01em; }
+    .sub { margin-top: 5px; font-size: 12px; line-height: 1.6; color: var(--muted); text-align: center; }
+    form { width: 100%; margin-top: 20px; display: flex; flex-direction: column; gap: 11px; }
+    .hidden { display: none !important; }
+    .input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+    .input::placeholder { color: var(--placeholder); }
+    .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+    .coderow { display: flex; align-items: center; gap: 8px; }
+    .coderow .input { flex: 1; min-width: 0; }
+    .codebtn {
+      flex: none;
+      height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text-2);
+      font: inherit;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease;
+    }
+    .codebtn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .codebtn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .submit {
+      width: 100%;
+      height: 44px;
+      margin-top: 3px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .submit:hover:not(:disabled) { background: var(--accent-hover); }
+    .submit:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status {
+      width: 100%;
+      min-height: 18px;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .status.error { color: var(--danger); }
+    .status.ok { color: var(--ok); }
+    .foot { width: 100%; margin-top: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .foot:has(> :only-child:not(.hidden)) { justify-content: center; }
+    .link {
+      padding: 2px 0;
+      border: none;
+      background: none;
+      color: var(--accent);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .link:hover { color: var(--accent-hover); }
+    .link.muted { color: var(--muted); }
+    .link.muted:hover { color: var(--text-2); }
+    .fineprint { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="dragbar" aria-hidden="true"></div>
+  <section class="card" role="dialog" aria-labelledby="title">
+    <svg class="logo" viewBox="0 0 1024 1024" width="44" height="44" aria-hidden="true"><defs><linearGradient id="wx-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b0b"/><stop offset="0.55" stop-color="#1a1a1a"/><stop offset="1" stop-color="#333333"/></linearGradient><linearGradient id="wx-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="64" y="64" width="896" height="896" rx="212" fill="url(#wx-bg)"/><rect x="64" y="64" width="896" height="896" rx="212" fill="url(#wx-sheen)"/><rect x="70" y="70" width="884" height="884" rx="206" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="12"/><path d="M 268 372 L 372 668 L 484 428 L 596 668 L 700 372" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/><rect x="746" y="366" width="44" height="306" rx="22" fill="#fff" opacity="0.92"/></svg>
+    <h1 class="title" id="title">登录 WriterX</h1>
+    <p class="sub" id="sub">用 WriterX 账号登录 Hermes · 积分包双端通用</p>
+    <form id="form" novalidate>
+      <input id="email" class="input" type="email" placeholder="邮箱" autocomplete="email" autofocus />
+      <div id="code-row" class="coderow hidden">
+        <input id="code" class="input" type="text" inputmode="numeric" placeholder="邮箱验证码" autocomplete="one-time-code" />
+        <button type="button" id="send-code" class="codebtn">发送验证码</button>
+      </div>
+      <input id="password" class="input" type="password" placeholder="密码" autocomplete="current-password" />
+      <input id="nickname" class="input hidden" type="text" placeholder="笔名（选填）" maxlength="16" />
+      <button type="submit" id="submit" class="submit">登录</button>
+    </form>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div class="foot">
+      <button type="button" id="to-register" class="link">没有账号？注册</button>
+      <button type="button" id="to-reset" class="link muted">忘记密码</button>
+      <button type="button" id="to-login" class="link hidden">已有账号？登录</button>
+      <button type="button" id="back-login" class="link hidden">回到登录</button>
+    </div>
+  </section>
+  <p class="fineprint">登录即代表同意 WriterX 服务条款与隐私政策</p>
+  <script src="login.js"></script>
+</body>
+</html>

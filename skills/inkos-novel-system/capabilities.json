@@ -1,0 +1,34 @@
+{
+  "skill": "inkos-novel-system",
+  "version": "1.0.0",
+  "updated": "2026-10-26T23:50:00+08:00",
+  "bridge": "G:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\inkos-bridge\\inkos-bridge.mjs",
+  "project_root": "J:\\SimonApp\\AI-Workspace\\InkOS-Test",
+  "health": { "entry": "-Op doctor", "checks": ["llm_api", "inkos_project", "books", "craft_db", "longform_ledger"] },
+  "capabilities": [
+    { "id": "doctor", "title": "系统体检", "status": "ok", "entry": "-Op doctor", "cost": 0, "approval": false, "impl": "inkos-bridge.mjs doctor", "notes": "含真实模型探活（会花极少量 token）" },
+    { "id": "books", "title": "列出作品", "status": "ok", "entry": "-Op books", "cost": 0, "approval": false, "impl": "inkos book list --json" },
+    { "id": "state", "title": "读单本状态", "status": "ok", "entry": "-Op state -Book <id>", "cost": 0, "approval": false, "impl": "fs-direct + inkos state" },
+    { "id": "book-create", "title": "建书", "status": "ok", "entry": "-Op book-create --name <n> --genre <g> --approve", "cost": "low", "approval": true },
+    { "id": "write", "title": "写下一章", "status": "ok", "entry": "-Op write -Book <id> -Count 1 --approve", "cost": "high", "approval": true, "notes": "10–20 分钟/章；bridge 超时 2400s" },
+    { "id": "review", "title": "审稿/批准", "status": "ok", "entry": "-Op review -Book <id> -Chapter <n> --approve", "cost": "low", "approval": true },
+    { "id": "recover", "title": "修复 state-degraded", "status": "ok", "entry": "-Op recover -Book <id> -Chapter <n> --approve", "cost": "medium", "approval": true, "impl": "inkos write repair-state <book> <chapter>", "notes": "只重建真值文件，不重写正文" },
+    { "id": "craft-search", "title": "技法检索", "status": "ok_degraded", "entry": "-Op craft -Query <q> -Limit <k>", "cost": 0, "approval": false, "impl": "craft.db 全表词频评分 + 质量分级", "notes": "2,778 张卡；旧库 craft 字段质量参差，召回会混入弱相关卡" },
+    { "id": "craft-inject", "title": "技法注入", "status": "ok", "entry": "-Op craft-inject -Book <id> -Query <q> --approve", "cost": 0, "approval": true, "notes": "写 current_focus.md（Composer 读取点）+ references/craft-*.md" },
+    { "id": "longform-contract", "title": "写前合同", "status": "ok", "entry": "-Op longform -Book <id> -Action contract -Chapter <n>", "cost": 0, "approval": false },
+    { "id": "longform-extract", "title": "事实自动提取", "status": "ok", "entry": "-Op longform -Book <id> -Action extract -Chapter <n>", "cost": 0, "approval": false, "notes": "规则提取，产出 explicit/inferred/ambiguous 三档" },
+    { "id": "longform-commit", "title": "章后记账", "status": "ok", "entry": "-Op longform -Book <id> -Action commit -Chapter <n> -Ops <json|auto>", "cost": 0, "approval": false, "notes": "幂等；正史未提交成功则拒绝（CANON_NOT_COMMITTED）" },
+    { "id": "longform-reconcile", "title": "双账本一致性", "status": "ok", "entry": "-Op longform -Book <id> -Action reconcile", "cost": 0, "approval": false },
+    { "id": "longform-show", "title": "账本总览", "status": "ok", "entry": "-Op longform -Book <id> -Action show", "cost": 0, "approval": false },
+    { "id": "auto-fact-to-canon", "title": "事实自动进正史", "status": "partial", "entry": "longform commit -Ops auto", "cost": 0, "approval": false, "notes": "只提交 explicit 事实；金额变化仍需人工构造 ledger_ops，不许脚本猜余额" },
+    { "id": "entity-auto", "title": "实体自动归一", "status": "partial", "entry": "longform-proto.resolveEntity", "cost": 0, "approval": false, "notes": "≥0.8 自动并档；0.5–0.8 返回 unresolved_entities 挂起；<0.5 建新实体" },
+    { "id": "cockpit-handoff", "title": "驾驶舱交接", "status": "partial", "entry": "契约.md（统一返回结构 + error_code 词表）", "cost": 0, "approval": false, "notes": "接口契约已固化；UI 侧联调由驾驶舱会话负责" }
+  ],
+  "gates": {
+    "state_degraded_blocks_next_chapter": true,
+    "ledger_must_not_exceed_manifest": true,
+    "ledger_requires_approve": false,
+    "write_requires_approve": true,
+    "shared_config_owner": "创作驾驶舱会话（本会话只读 inkos.json）"
+  }
+}
