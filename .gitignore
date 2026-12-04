@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+*.log
+logs/
+tmp/
+*.bak
+*.bak-*
+_backup-*/
+_backups/
+.env
+.credentials*.yaml
+*.pem
+*.key
