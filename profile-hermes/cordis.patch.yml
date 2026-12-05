@@ -751,8 +751,8 @@
         modelMaxOutputTokens: 128000
 - id: agent-default-model
   config:
-    provider: m
-    model: 'local:joyfox-qwen3.6-35b-a3b-rp-aggressive-q4_k_m:69f2a58490a1'
+    provider: mllama
+    model: joyfox-35b
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
