@@ -1,7 +1,7 @@
 # 文件全量清单（_TREE.md）
 
 > 本文件由同步引擎自动生成，给外部 AI 一次读全结构。
-> 仓库：sunxiaohu66322/writerx-hermes-full · 文件数：453 · 总大小：11.7 MB
+> 仓库：sunxiaohu66322/writerx-hermes-full · 文件数：462 · 总大小：11.8 MB
 
 ```text
 
@@ -114,7 +114,8 @@
   decompose/tasks/f368d0cb-6cbb-4b13-abcd-5e2645d08128/task.json               2755 B
 
 [profile-hermes]
-  profile-hermes/cordis.patch.yml                                             49254 B
+  profile-hermes/_resolve_test.mjs                                              693 B
+  profile-hermes/cordis.patch.yml                                             49987 B
   profile-hermes/cordis.yml                                                     223 B
   profile-hermes/node_modules/@local/dsh-inkos-panel/client.js                45914 B
   profile-hermes/node_modules/@local/dsh-inkos-panel/lib/index.js             68232 B
@@ -138,6 +139,14 @@
   profile-hermes/node_modules/@local/dsh-session-shift/cordis.patch.yml          71 B
   profile-hermes/node_modules/@local/dsh-session-shift/lib/index.js           71234 B
   profile-hermes/node_modules/@local/dsh-session-shift/package.json            1668 B
+  profile-hermes/node_modules/@local/dsh-style-assets/index.js                89741 B
+  profile-hermes/node_modules/@local/dsh-style-assets/package.json              216 B
+  profile-hermes/node_modules/@local/dsh-style-assets/schema/adult-scene-map.schema.json     3548 B
+  profile-hermes/node_modules/@local/dsh-style-assets/schema/adult-scene.schema.json     8137 B
+  profile-hermes/node_modules/@local/dsh-style-assets/schema/analysis.schema.json     6180 B
+  profile-hermes/node_modules/@local/dsh-style-assets/schema/candidate.schema.json     2780 B
+  profile-hermes/node_modules/@local/dsh-style-assets/schema/method-asset.schema.json     2538 B
+  profile-hermes/node_modules/@local/dsh-style-assets/schema/style-profile.schema.json     3520 B
   profile-hermes/package.json                                                   276 B
   profile-hermes/plugins/armor-llm/armor.md                                   12749 B
   profile-hermes/plugins/armor-llm/lib/armor-core.mjs                          6068 B
