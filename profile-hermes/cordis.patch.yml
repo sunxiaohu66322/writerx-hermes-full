@@ -475,9 +475,23 @@
           supportsDeveloperRole: false
         models:
           - id: 'local:joyfox-qwen3.6-35b-a3b-rp-aggressive-q4_k_m:69f2a58490a1'
-            name: JoyFox Qwen3.6 35B RP
+            name: JoyFox Qwen3.6 35B RP（Magnitude）
             contextWindow: 262144
             maxTokens: 16384
+      mllama:
+        displayName: 本地 llama.cpp
+        apiKey: none
+        api: openai-completions
+        baseURL: http://127.0.0.1:8080/v1
+        compat:
+          maxTokensField: max_tokens
+          supportsStore: false
+          supportsDeveloperRole: false
+        models:
+          - id: joyfox-35b
+            name: JoyFox Qwen3.6 35B RP（llama.cpp）
+            contextWindow: 32768
+            maxTokens: 8192
       opencode-2:
         displayName: opencode
         apiKeyEnv: OPENCODE_2_API_KEY
