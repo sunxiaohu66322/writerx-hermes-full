@@ -115,7 +115,7 @@
 
 [profile-hermes]
   profile-hermes/_resolve_test.mjs                                              693 B
-  profile-hermes/cordis.patch.yml                                             52899 B
+  profile-hermes/cordis.patch.yml                                             52937 B
   profile-hermes/cordis.yml                                                     223 B
   profile-hermes/node_modules/@local/dsh-inkos-panel/client.js                45914 B
   profile-hermes/node_modules/@local/dsh-inkos-panel/lib/augment-focus.mjs    12331 B

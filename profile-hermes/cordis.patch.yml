@@ -751,8 +751,9 @@
         modelMaxOutputTokens: 128000
 - id: agent-default-model
   config:
-    provider: mllama
-    model: joyfox-35b
+    provider: opencode-2
+    model: deepseek-v4.1-flash
+    reasoningEffort: off
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
