@@ -464,6 +464,20 @@
               writerx.reasoning.label.xhigh: Xhigh
             input:
               - text
+      m:
+        displayName: 本地 Magnitude
+        apiKeyEnv: MAG_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:10100/inference/v1
+        compat:
+          maxTokensField: max_tokens
+          supportsStore: false
+          supportsDeveloperRole: false
+        models:
+          - id: 'local:joyfox-qwen3.6-35b-a3b-rp-aggressive-q4_k_m:69f2a58490a1'
+            name: JoyFox Qwen3.6 35B RP
+            contextWindow: 262144
+            maxTokens: 16384
       opencode-2:
         displayName: opencode
         apiKeyEnv: OPENCODE_2_API_KEY
@@ -724,7 +738,7 @@
 - id: agent-default-model
   config:
     provider: m
-    model: local:qwen3.6-35b-a3b-uncensored-hauhaucs-aggressive-q4_k_m:a0121828b4ce
+    model: 'local:joyfox-qwen3.6-35b-a3b-rp-aggressive-q4_k_m:69f2a58490a1'
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
