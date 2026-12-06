@@ -474,7 +474,7 @@
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: 'local:joyfox-qwen3.6-35b-a3b-rp-aggressive-q4_k_m:69f2a58490a1'
+          - id: local:joyfox-qwen3.6-35b-a3b-rp-aggressive-q4_k_m:69f2a58490a1
             name: JoyFox Qwen3.6 35B RP（Magnitude）
             contextWindow: 262144
             maxTokens: 16384
@@ -648,6 +648,20 @@
             name: MiniMax M4
             contextWindow: 1000000
             maxTokens: 262144
+      strata:
+        displayName: Strata
+        apiKeyEnv: STRATA_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8080/v1
+        compat:
+          maxTokensField: max_tokens
+          supportsStore: false
+          supportsDeveloperRole: false
+        models:
+          - id: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
+            name: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
+            contextWindow: 32768
+            maxTokens: 32760
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
@@ -751,9 +765,8 @@
         modelMaxOutputTokens: 128000
 - id: agent-default-model
   config:
-    provider: opencode-2
-    model: deepseek-v4.1-flash
-    reasoningEffort: off
+    provider: strata
+    model: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
