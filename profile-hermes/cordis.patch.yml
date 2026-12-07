@@ -16,22 +16,20 @@
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: deepseek-v4.1-flash-1017
-            name: deepseek-v4.1-flash-1017
+          - id: subq-savant-1.4
+            name: subq-savant-1.4
             presentation: &ref_0
               sectionId: writerx-free
               sectionName: 免费模型
               sectionOrder: 0
-            contextWindow: 500000
+            contextWindow: 3840000
             maxTokens: 128000
             reasoningEfforts:
-              'off': none
               low: low
               high: high
               max: max
             metadata:
               writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: 'Off'
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.high: High
               writerx.reasoning.label.max: Max
@@ -621,11 +619,11 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-06T14:21:52.550Z'
+    updatedAt: '2026-12-07T08:09:28.329Z'
     models:
-      - modelId: deepseek-v4.1-flash-1017
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
+      - modelId: subq-savant-1.4
+        hubMaxInputChars: 1000000
+        modelContextTokens: 3840000
         modelMaxOutputTokens: 128000
       - modelId: writerx-free
         hubMaxInputChars: 1000000
@@ -725,8 +723,8 @@
         modelMaxOutputTokens: 128000
 - id: agent-default-model
   config:
-    provider: strata
-    model: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
+    provider: opencode-2
+    model: deepseek-v4.1-flash
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
@@ -735,7 +733,8 @@
     - id: armor-llm
       name: '@local/dsh-armor-llm'
       config:
-        file: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
+        file: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
     - id: inkos-bridge
       name: '@local/dsh-inkos-bridge'
       config:
@@ -836,7 +835,8 @@
         timeoutMs: 20000
         inkosRoot: G:\Users\Administrator\Documents\deepseek-harness\default-workspace\_WriterX升级-阶段0.5-20261109\_iso\scene9136\_isobooks
         libraryRoot: F:\Users\Administrator\Documents\WriterX\作品
-        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\scene9136\state.json
+        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\scene9136\state.json
         keepBackup: 10
 - id: web
   name: '@deepseek-ai/dsh-web'
@@ -857,7 +857,8 @@
     - id: graph-memory
       name: graph-memory/dsh
       config:
-        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\graph-memory\graph-memory.db
+        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\graph-memory\graph-memory.db
         dbBusyTimeoutMs: 5000
         extractionEnabled: true
         recallEnabled: true
@@ -891,7 +892,8 @@
       config:
         id: redteam
         name: 红队模式
-        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 + 信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
+        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 +
+          信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
         plugins:
           - id: persona
             name: '@deepseek-ai/dsh-persona'
