@@ -622,7 +622,7 @@
             # 为什么必须 128K：WTX 写小说时前面要插 64K 的设定/前情提示词，
             # 再加上正文生成，64K 窗口装不下 —— 表现就是「提示词一放进去就跑不出来」。
             # 131072 ctx - 32768 maxTokens = 98304 给输入，足够放下 64K 提示词 + 余量。
-            contextWindow: 131072
+            contextWindow: 65536
             maxTokens: 32768
             reasoningEfforts: false
             input:
