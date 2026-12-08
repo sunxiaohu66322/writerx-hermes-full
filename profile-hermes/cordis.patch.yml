@@ -246,26 +246,6 @@
               writerx.reasoning.label.high: High
             input:
               - text
-          - id: claude-opus-5-5
-            name: claude-opus-5-5
-            presentation: *ref_1
-            contextWindow: 1000000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-              xhigh: xhigh
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.medium: Medium
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.xhigh: Xhigh
-              writerx.reasoning.label.max: Max
-            input:
-              - text
           - id: gpt-6-luna
             name: gpt-6-luna
             presentation: *ref_1
@@ -619,7 +599,7 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-07T08:09:28.329Z'
+    updatedAt: '2026-12-08T07:17:41.805Z'
     models:
       - modelId: subq-savant-1.4
         hubMaxInputChars: 1000000
@@ -685,10 +665,6 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 256000
-      - modelId: claude-opus-5-5
-        hubMaxInputChars: 1000000
-        modelContextTokens: 1000000
-        modelMaxOutputTokens: 128000
       - modelId: gpt-6-luna
         hubMaxInputChars: 900000
         modelContextTokens: 900000
@@ -723,8 +699,8 @@
         modelMaxOutputTokens: 128000
 - id: agent-default-model
   config:
-    provider: opencode-2
-    model: deepseek-v4.1-flash
+    provider: strata
+    model: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
