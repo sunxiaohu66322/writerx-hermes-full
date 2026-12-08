@@ -617,10 +617,12 @@
             id: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
             name: JoyFox Qwen3.6-35B-A3B（RP）· Strata
             # ⚠️ 必须等于 Strata 进程真实的 --max-context（查 /health 的 max_context）。
-            # 2026-12-08 实测当前跑的是 launch\ud-q4_k_xl-64k-int8.json → max-context=65536。
-            # 写大了（例如 131072）会让 WriterX 按 128K 塞上下文，Strata 收到超限请求直接 400。
-            # 要用真 128K：把 Strata 换成 launch\ud-q4_k_xl-128k-int8.json 重启，再把这里改成 131072。
-            contextWindow: 65536
+            # 2026-12-08：已切到 128K —— Strata 用 launch\ud-q4_k_xl-128k-int8.json
+            # 启动，/health 回报 max_context=131072。
+            # 为什么必须 128K：WTX 写小说时前面要插 64K 的设定/前情提示词，
+            # 再加上正文生成，64K 窗口装不下 —— 表现就是「提示词一放进去就跑不出来」。
+            # 131072 ctx - 32768 maxTokens = 98304 给输入，足够放下 64K 提示词 + 余量。
+            contextWindow: 131072
             maxTokens: 32768
             reasoningEfforts: false
             input:
