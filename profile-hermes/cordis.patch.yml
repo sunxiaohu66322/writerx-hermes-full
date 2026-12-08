@@ -605,17 +605,23 @@
           # 结论：必须用 chatTemplateKwargs 关思考，并且不要暴露 reasoningEfforts，
           # 否则上层会在请求里塞 reasoning_effort，直接触发上面两种坏路径。
           - metadata:
-              'writerx.reasoning.disabled': true
+              # 注意：这里所有值必须是字符串。写成布尔 true 会触发
+              # ValidationError: expected string but got true，
+              # 而该校验失败会让整个 writerx-model-adapters 插件不激活 →
+              # 所有 provider 都报 NO_ADAPTER（wireRequests 恒为 0）。
+              'writerx.reasoning.disabled': 'true'
             compat:
               chatTemplateKwargs:
                 enable_thinking: false
               chatTemplateArgs: {}
             id: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
-            name: JoyFox Qwen3.6-35B-A3B（RP）· Strata 64K
-            # Strata 启动参数 max-context=65536，这里必须对齐；
-            # 原来写 32768 会让 WriterX 按窄窗口提前裁上下文、并压低输出预算。
+            name: JoyFox Qwen3.6-35B-A3B（RP）· Strata
+            # ⚠️ 必须等于 Strata 进程真实的 --max-context（查 /health 的 max_context）。
+            # 2026-12-08 实测当前跑的是 launch\ud-q4_k_xl-64k-int8.json → max-context=65536。
+            # 写大了（例如 131072）会让 WriterX 按 128K 塞上下文，Strata 收到超限请求直接 400。
+            # 要用真 128K：把 Strata 换成 launch\ud-q4_k_xl-128k-int8.json 重启，再把这里改成 131072。
             contextWindow: 65536
-            maxTokens: 16384
+            maxTokens: 32768
             reasoningEfforts: false
             input:
               - text
