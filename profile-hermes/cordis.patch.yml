@@ -583,19 +583,42 @@
         apiKeyEnv: STRATA_API_KEY
         api: openai-completions
         baseURL: http://127.0.0.1:8080/v1
+        # 2026-12-08 定位「pi-ai stream idle timeout after 300000ms」的根因：
+        # @deepseek-ai/dsh-llm-pi-ai 的 DEFAULT_STREAM_IDLE_TIMEOUT_MS = 3e5（300 秒），
+        # 而 Strata 在 RTX 3070 8GB 上跑 35B Q4_K_M（显存几乎占满、KV=int8）时 prefill 很慢：
+        #   prompt 250tok→首token 9.5s ｜ 1000tok→26.5s ｜ 2000tok→31.3s
+        #   4000tok→43.6s ｜ 8000tok→59.5s（约 +7s/1000tok，另有 ~9s 固定开销）
+        # WriterX 主线创作一次要带 9k+tok 的设定/历史，首 token 常过 100 秒；
+        # 再叠加思考与生成，就会撞穿 300 秒 idle 墙 → 每次都在 300070ms 被杀。
+        # 这里把该 provider 的 idle 上限提到 15 分钟（schema 允许任意正数）。
+        streamIdleTimeoutMs: 900000
         compat:
           maxTokensField: max_tokens
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - metadata: {}
+          # 2026-12-08 实测（Strata :8080 / JoyFox Qwen3.6-35B-A3B-RP Q4_K_M）四组参数对比：
+          #   不传 reasoning        → 首 token 13.3s，但输出 324 字思考，正文只剩 59 字
+          #   reasoning_effort=low  → 思考吃光预算，正文 0 字（最差）
+          #   reasoning_effort=none → 强制造 ~55s 空转（22 个 keep-alive 心跳），撞 pi-ai 300s idle 超时
+          #   chatTemplateKwargs.enable_thinking=false → 首 token 12.9s、思考 0 字、正文干净  ★ 采用这个
+          # 结论：必须用 chatTemplateKwargs 关思考，并且不要暴露 reasoningEfforts，
+          # 否则上层会在请求里塞 reasoning_effort，直接触发上面两种坏路径。
+          - metadata:
+              'writerx.reasoning.disabled': true
             compat:
-              chatTemplateKwargs: {}
+              chatTemplateKwargs:
+                enable_thinking: false
               chatTemplateArgs: {}
             id: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
-            name: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
-            contextWindow: 32768
-            maxTokens: 4096
+            name: JoyFox Qwen3.6-35B-A3B（RP）· Strata 64K
+            # Strata 启动参数 max-context=65536，这里必须对齐；
+            # 原来写 32768 会让 WriterX 按窄窗口提前裁上下文、并压低输出预算。
+            contextWindow: 65536
+            maxTokens: 16384
+            reasoningEfforts: false
+            input:
+              - text
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
