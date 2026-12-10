@@ -40,7 +40,17 @@
             presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 64000
-            reasoningEfforts: false
+            reasoningEfforts:
+              'off': none
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.off: 'Off'
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
             input:
               - text
           - id: deepseek-v4.1-flash-free
@@ -74,14 +84,6 @@
             presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 64000
-            reasoningEfforts: false
-            input:
-              - text
-          - id: gpt-6.1-sol-free
-            name: gpt-6.1-sol-free
-            presentation: *ref_0
-            contextWindow: 500000
-            maxTokens: 128000
             reasoningEfforts: false
             input:
               - text
@@ -583,45 +585,20 @@
         apiKeyEnv: STRATA_API_KEY
         api: openai-completions
         baseURL: http://127.0.0.1:8080/v1
-        # 2026-12-08 定位「pi-ai stream idle timeout after 300000ms」的根因：
-        # @deepseek-ai/dsh-llm-pi-ai 的 DEFAULT_STREAM_IDLE_TIMEOUT_MS = 3e5（300 秒），
-        # 而 Strata 在 RTX 3070 8GB 上跑 35B Q4_K_M（显存几乎占满、KV=int8）时 prefill 很慢：
-        #   prompt 250tok→首token 9.5s ｜ 1000tok→26.5s ｜ 2000tok→31.3s
-        #   4000tok→43.6s ｜ 8000tok→59.5s（约 +7s/1000tok，另有 ~9s 固定开销）
-        # WriterX 主线创作一次要带 9k+tok 的设定/历史，首 token 常过 100 秒；
-        # 再叠加思考与生成，就会撞穿 300 秒 idle 墙 → 每次都在 300070ms 被杀。
-        # 这里把该 provider 的 idle 上限提到 15 分钟（schema 允许任意正数）。
         streamIdleTimeoutMs: 900000
         compat:
           maxTokensField: max_tokens
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          # 2026-12-08 实测（Strata :8080 / JoyFox Qwen3.6-35B-A3B-RP Q4_K_M）四组参数对比：
-          #   不传 reasoning        → 首 token 13.3s，但输出 324 字思考，正文只剩 59 字
-          #   reasoning_effort=low  → 思考吃光预算，正文 0 字（最差）
-          #   reasoning_effort=none → 强制造 ~55s 空转（22 个 keep-alive 心跳），撞 pi-ai 300s idle 超时
-          #   chatTemplateKwargs.enable_thinking=false → 首 token 12.9s、思考 0 字、正文干净  ★ 采用这个
-          # 结论：必须用 chatTemplateKwargs 关思考，并且不要暴露 reasoningEfforts，
-          # 否则上层会在请求里塞 reasoning_effort，直接触发上面两种坏路径。
           - metadata:
-              # 注意：这里所有值必须是字符串。写成布尔 true 会触发
-              # ValidationError: expected string but got true，
-              # 而该校验失败会让整个 writerx-model-adapters 插件不激活 →
-              # 所有 provider 都报 NO_ADAPTER（wireRequests 恒为 0）。
-              'writerx.reasoning.disabled': 'true'
+              writerx.reasoning.disabled: 'true'
             compat:
               chatTemplateKwargs:
                 enable_thinking: false
               chatTemplateArgs: {}
             id: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
             name: JoyFox Qwen3.6-35B-A3B（RP）· Strata
-            # ⚠️ 必须等于 Strata 进程真实的 --max-context（查 /health 的 max_context）。
-            # 2026-12-08：已切到 128K —— Strata 用 launch\ud-q4_k_xl-128k-int8.json
-            # 启动，/health 回报 max_context=131072。
-            # 为什么必须 128K：WTX 写小说时前面要插 64K 的设定/前情提示词，
-            # 再加上正文生成，64K 窗口装不下 —— 表现就是「提示词一放进去就跑不出来」。
-            # 131072 ctx - 32768 maxTokens = 98304 给输入，足够放下 64K 提示词 + 余量。
             contextWindow: 131072
             maxTokens: 32768
             reasoningEfforts: false
@@ -630,7 +607,7 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-08T07:17:41.805Z'
+    updatedAt: '2026-12-10T06:21:56.850Z'
     models:
       - modelId: subq-savant-1.4
         hubMaxInputChars: 1000000
@@ -652,10 +629,6 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 64000
-      - modelId: gpt-6.1-sol-free
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
-        modelMaxOutputTokens: 128000
       - modelId: gemini-3.6-flash-free
         hubMaxInputChars: 500000
         modelContextTokens: 500000
@@ -740,8 +713,7 @@
     - id: armor-llm
       name: '@local/dsh-armor-llm'
       config:
-        file: F:\Users\Administrator\AppData\Roaming\WriterX
-          Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
+        file: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
     - id: inkos-bridge
       name: '@local/dsh-inkos-bridge'
       config:
@@ -842,8 +814,7 @@
         timeoutMs: 20000
         inkosRoot: G:\Users\Administrator\Documents\deepseek-harness\default-workspace\_WriterX升级-阶段0.5-20261109\_iso\scene9136\_isobooks
         libraryRoot: F:\Users\Administrator\Documents\WriterX\作品
-        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX
-          Hermes\dsh-home\scene9136\state.json
+        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\scene9136\state.json
         keepBackup: 10
 - id: web
   name: '@deepseek-ai/dsh-web'
@@ -864,8 +835,7 @@
     - id: graph-memory
       name: graph-memory/dsh
       config:
-        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX
-          Hermes\dsh-home\graph-memory\graph-memory.db
+        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\graph-memory\graph-memory.db
         dbBusyTimeoutMs: 5000
         extractionEnabled: true
         recallEnabled: true
@@ -899,8 +869,7 @@
       config:
         id: redteam
         name: 红队模式
-        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 +
-          信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
+        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 + 信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
         plugins:
           - id: persona
             name: '@deepseek-ai/dsh-persona'
