@@ -515,7 +515,7 @@
               chatTemplateArgs: {}
             id: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
             name: JoyFox Qwen3.6-35B-A3B（RP）· Strata
-            contextWindow: 131072
+            contextWindow: 65536
             maxTokens: 32768
             reasoningEfforts: false
             input:
