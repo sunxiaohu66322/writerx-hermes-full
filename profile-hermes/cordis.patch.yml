@@ -16,12 +16,58 @@
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: subq-savant-1.4
-            name: subq-savant-1.4
+          - id: minimax-m3.1-flash
+            name: minimax-m3.1-flash
             presentation: &ref_0
               sectionId: writerx-free
               sectionName: 免费模型
               sectionOrder: 0
+            contextWindow: 500000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.medium: Medium
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.xhigh: Xhigh
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+          - id: muse-ember-1.1
+            name: muse-ember-1.1
+            presentation: *ref_0
+            contextWindow: 500000
+            maxTokens: 128000
+            reasoningEfforts: false
+            input:
+              - text
+          - id: deepseek-v4.1-flash-1017
+            name: deepseek-v4.1-flash-1017
+            presentation: *ref_0
+            contextWindow: 500000
+            maxTokens: 128000
+            reasoningEfforts:
+              'off': none
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.off: 'Off'
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+          - id: subq-savant-1.4
+            name: subq-savant-1.4
+            presentation: *ref_0
             contextWindow: 3840000
             maxTokens: 128000
             reasoningEfforts:
@@ -248,28 +294,6 @@
               writerx.reasoning.label.high: High
             input:
               - text
-          - id: gpt-6-luna
-            name: gpt-6-luna
-            presentation: *ref_1
-            contextWindow: 900000
-            maxTokens: 128000
-            reasoningEfforts:
-              'off': none
-              low: low
-              medium: medium
-              high: high
-              xhigh: xhigh
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: 'Off'
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.medium: Medium
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.xhigh: Xhigh
-              writerx.reasoning.label.max: Max
-            input:
-              - text
           - id: gpt-6.2-sol
             name: gpt-6.2-sol
             presentation: *ref_1
@@ -308,24 +332,6 @@
               writerx.reasoning.label.high: High
               writerx.reasoning.label.xhigh: Xhigh
               writerx.reasoning.label.max: Max
-            input:
-              - text
-          - id: gemini-4-hydrogen-ax
-            name: gemini-4-hydrogen
-            presentation: *ref_1
-            contextWindow: 1000000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-              xhigh: xhigh
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.medium: Medium
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.xhigh: Xhigh
             input:
               - text
           - id: gemini-3.8-flash
@@ -607,8 +613,20 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-10T06:21:56.850Z'
+    updatedAt: '2026-12-11T13:03:39.160Z'
     models:
+      - modelId: minimax-m3.1-flash
+        hubMaxInputChars: 500000
+        modelContextTokens: 500000
+        modelMaxOutputTokens: 128000
+      - modelId: muse-ember-1.1
+        hubMaxInputChars: 500000
+        modelContextTokens: 500000
+        modelMaxOutputTokens: 128000
+      - modelId: deepseek-v4.1-flash-1017
+        hubMaxInputChars: 500000
+        modelContextTokens: 500000
+        modelMaxOutputTokens: 128000
       - modelId: subq-savant-1.4
         hubMaxInputChars: 1000000
         modelContextTokens: 3840000
@@ -669,10 +687,6 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 256000
-      - modelId: gpt-6-luna
-        hubMaxInputChars: 900000
-        modelContextTokens: 900000
-        modelMaxOutputTokens: 128000
       - modelId: gpt-6.2-sol
         hubMaxInputChars: 824000
         modelContextTokens: 824000
@@ -680,10 +694,6 @@
       - modelId: gpt-6.2-astra
         hubMaxInputChars: 824000
         modelContextTokens: 824000
-        modelMaxOutputTokens: 128000
-      - modelId: gemini-4-hydrogen-ax
-        hubMaxInputChars: 1000000
-        modelContextTokens: 1000000
         modelMaxOutputTokens: 128000
       - modelId: gemini-3.8-flash
         hubMaxInputChars: 1000000
