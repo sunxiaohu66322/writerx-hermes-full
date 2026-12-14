@@ -16,32 +16,9 @@
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: minimax-m3.1-flash
-            name: minimax-m3.1-flash
-            presentation:
-              sectionId: writerx-free
-              sectionName: 免费模型
-              sectionOrder: 0
-            contextWindow: 500000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-              xhigh: xhigh
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.medium: Medium
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.xhigh: Xhigh
-              writerx.reasoning.label.max: Max
-            input:
-              - text
           - id: muse-ember-1.1
             name: muse-ember-1.1
-            presentation:
+            presentation: &ref_0
               sectionId: writerx-free
               sectionName: 免费模型
               sectionOrder: 0
@@ -50,33 +27,9 @@
             reasoningEfforts: false
             input:
               - text
-          - id: deepseek-v4.1-flash-1017
-            name: deepseek-v4.1-flash-1017
-            presentation:
-              sectionId: writerx-free
-              sectionName: 免费模型
-              sectionOrder: 0
-            contextWindow: 500000
-            maxTokens: 128000
-            reasoningEfforts:
-              off: none
-              low: low
-              high: high
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: Off
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.max: Max
-            input:
-              - text
           - id: subq-savant-1.4
             name: subq-savant-1.4
-            presentation:
-              sectionId: writerx-free
-              sectionName: 免费模型
-              sectionOrder: 0
+            presentation: *ref_0
             contextWindow: 3840000
             maxTokens: 128000
             reasoningEfforts:
@@ -92,20 +45,17 @@
               - text
           - id: writerx-free
             name: writerx-free
-            presentation:
-              sectionId: writerx-free
-              sectionName: 免费模型
-              sectionOrder: 0
+            presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 64000
             reasoningEfforts:
-              off: none
+              'off': none
               low: low
               high: high
               max: max
             metadata:
               writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: Off
+              writerx.reasoning.label.off: 'Off'
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.high: High
               writerx.reasoning.label.max: Max
@@ -113,20 +63,17 @@
               - text
           - id: deepseek-v4.1-flash-free
             name: deepseek-v4.1-flash-free
-            presentation:
-              sectionId: writerx-free
-              sectionName: 免费模型
-              sectionOrder: 0
+            presentation: *ref_0
             contextWindow: 500000
             maxTokens: 128000
             reasoningEfforts:
-              off: none
+              'off': none
               low: low
               high: high
               max: max
             metadata:
               writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: Off
+              writerx.reasoning.label.off: 'Off'
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.high: High
               writerx.reasoning.label.max: Max
@@ -134,10 +81,7 @@
               - text
           - id: glm-5.3-flash-free
             name: glm-5.3-flash-free
-            presentation:
-              sectionId: writerx-free
-              sectionName: 免费模型
-              sectionOrder: 0
+            presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts: false
@@ -145,10 +89,7 @@
               - text
           - id: hy4-preview-free
             name: hy4-preview-free
-            presentation:
-              sectionId: writerx-free
-              sectionName: 免费模型
-              sectionOrder: 0
+            presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 64000
             reasoningEfforts: false
@@ -156,10 +97,7 @@
               - text
           - id: gemini-3.6-flash-free
             name: gemini-3.6-flash-free
-            presentation:
-              sectionId: writerx-free
-              sectionName: 免费模型
-              sectionOrder: 0
+            presentation: *ref_0
             contextWindow: 500000
             maxTokens: 65000
             reasoningEfforts: false
@@ -167,20 +105,20 @@
               - text
           - id: deepseek-v4.1-flash
             name: deepseek-v4.1-flash
-            presentation:
+            presentation: &ref_1
               sectionId: writerx-premium
               sectionName: 专供模型（按用量）
               sectionOrder: 1
             contextWindow: 1000000
             maxTokens: 384000
             reasoningEfforts:
-              off: none
+              'off': none
               low: low
               high: high
               max: max
             metadata:
               writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: Off
+              writerx.reasoning.label.off: 'Off'
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.high: High
               writerx.reasoning.label.max: Max
@@ -188,27 +126,21 @@
               - text
           - id: hy4-flash
             name: hy4-flash
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
             reasoningEfforts:
-              off: none
+              'off': none
               high: enabled
             metadata:
               writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: Off
+              writerx.reasoning.label.off: 'Off'
               writerx.reasoning.label.high: Enabled
             input:
               - text
           - id: glm-5.4
             name: glm-5.4
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts:
@@ -224,10 +156,7 @@
               - text
           - id: glm-5.3
             name: glm-5.3
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts:
@@ -243,10 +172,7 @@
               - text
           - id: glm-5.3-flash
             name: glm-5.3-flash
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts:
@@ -262,10 +188,7 @@
               - text
           - id: kimi-k3.1-pro
             name: kimi-k3.1-pro
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
             reasoningEfforts:
@@ -281,20 +204,17 @@
               - text
           - id: doubao-seed-2.1-pro
             name: 豆包-2.1-pro
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 256000
             reasoningEfforts:
-              off: none
+              'off': none
               low: low
               medium: medium
               high: high
             metadata:
               writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: Off
+              writerx.reasoning.label.off: 'Off'
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.medium: Medium
               writerx.reasoning.label.high: High
@@ -302,20 +222,17 @@
               - text
           - id: doubao-seed-2.1-turbo
             name: 豆包-2.1-turbo
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 200000
             maxTokens: 256000
             reasoningEfforts:
-              off: none
+              'off': none
               low: low
               medium: medium
               high: high
             metadata:
               writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: Off
+              writerx.reasoning.label.off: 'Off'
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.medium: Medium
               writerx.reasoning.label.high: High
@@ -323,20 +240,17 @@
               - text
           - id: doubao-seed-2.1-lite
             name: 豆包-2.1-lite
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 256000
             reasoningEfforts:
-              off: none
+              'off': none
               low: low
               medium: medium
               high: high
             metadata:
               writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: Off
+              writerx.reasoning.label.off: 'Off'
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.medium: Medium
               writerx.reasoning.label.high: High
@@ -344,10 +258,7 @@
               - text
           - id: gpt-6.2-sol
             name: gpt-6.2-sol
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
             reasoningEfforts:
@@ -367,10 +278,7 @@
               - text
           - id: gpt-6.2-astra
             name: gpt-6.2-astra
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
             reasoningEfforts:
@@ -388,12 +296,17 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+          - id: gpt-6.3-astra
+            name: gpt-6.3-astra
+            presentation: *ref_1
+            contextWindow: 824000
+            maxTokens: 128000
+            reasoningEfforts: false
+            input:
+              - text
           - id: gemini-3.8-flash
             name: gemini-3.8-flash
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 65000
             reasoningEfforts:
@@ -409,10 +322,7 @@
               - text
           - id: gemini-4-hydrogen
             name: gemini-4-hydrogen
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts:
@@ -430,10 +340,7 @@
               - text
           - id: gemini-4-carbon
             name: gemini-4-carbon
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts:
@@ -449,10 +356,7 @@
               - text
           - id: gemini-4-neon
             name: gemini-4-neon
-            presentation:
-              sectionId: writerx-premium
-              sectionName: 专供模型（按用量）
-              sectionOrder: 1
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts:
@@ -508,7 +412,7 @@
           supportsDeveloperRole: false
         models:
           - metadata:
-              writerx.reasoning.disabled: "true"
+              writerx.reasoning.disabled: 'true'
             compat:
               chatTemplateKwargs:
                 enable_thinking: false
@@ -1480,17 +1384,9 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-11T13:03:39.160Z'
+    updatedAt: '2026-12-14T04:01:51.138Z'
     models:
-      - modelId: minimax-m3.1-flash
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
-        modelMaxOutputTokens: 128000
       - modelId: muse-ember-1.1
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
-        modelMaxOutputTokens: 128000
-      - modelId: deepseek-v4.1-flash-1017
         hubMaxInputChars: 500000
         modelContextTokens: 500000
         modelMaxOutputTokens: 128000
@@ -1562,6 +1458,10 @@
         hubMaxInputChars: 824000
         modelContextTokens: 824000
         modelMaxOutputTokens: 128000
+      - modelId: gpt-6.3-astra
+        hubMaxInputChars: 824000
+        modelContextTokens: 824000
+        modelMaxOutputTokens: 128000
       - modelId: gemini-3.8-flash
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
@@ -1582,6 +1482,7 @@
   config:
     provider: opencode-2
     model: deepseek-v4.1-flash
+    reasoningEffort: off
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
