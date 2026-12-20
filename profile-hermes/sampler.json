@@ -1,0 +1,8 @@
+{
+  "_说明": "全局默认采样参数。改这个文件后下一轮写正文就生效，不用重启。书目录的 .hermes/采样参数.json 会覆盖这里的同名字段。",
+  "_字段": "temperature / topP / frequencyPenalty / presencePenalty 都是可选；不写就不改那个字段。mode 可选 options+body（默认）/ options / body / off",
+  "temperature": 0.6,
+  "topP": 0.92,
+  "frequencyPenalty": 0.1,
+  "presencePenalty": 0
+}

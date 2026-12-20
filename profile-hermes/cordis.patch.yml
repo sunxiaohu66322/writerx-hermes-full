@@ -16,38 +16,12 @@
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: muse-ember-1.1
-            name: muse-ember-1.1
+          - id: subq-savant-1.4
+            name: subq-savant-1.4
             presentation: &ref_0
               sectionId: writerx-free
               sectionName: 免费模型
               sectionOrder: 0
-            contextWindow: 500000
-            maxTokens: 128000
-            reasoningEfforts: false
-            input:
-              - text
-          - id: deepseek-v4.1-flash-1017
-            name: deepseek-v4.1-flash-1017
-            presentation: *ref_0
-            contextWindow: 500000
-            maxTokens: 128000
-            reasoningEfforts:
-              'off': none
-              low: low
-              high: high
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: 'Off'
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.max: Max
-            input:
-              - text
-          - id: subq-savant-1.4
-            name: subq-savant-1.4
-            presentation: *ref_0
             contextWindow: 3840000
             maxTokens: 128000
             reasoningEfforts:
@@ -61,6 +35,7 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: writerx-free
             name: writerx-free
             presentation: *ref_0
@@ -79,8 +54,26 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
+          - id: zhipu-glm-5.3-flash
+            name: glm-5.3-flash
+            presentation: *ref_0
+            contextWindow: 500000
+            maxTokens: 65000
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
           - id: deepseek-v4.1-flash-free
-            name: deepseek-v4.1-flash-free
+            name: deepseek-v4.1-flash-1214-free
             presentation: *ref_0
             contextWindow: 500000
             maxTokens: 128000
@@ -97,6 +90,7 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: glm-5.3-flash-free
             name: glm-5.3-flash-free
             presentation: *ref_0
@@ -105,14 +99,7 @@
             reasoningEfforts: false
             input:
               - text
-          - id: hy4-preview-free
-            name: hy4-preview-free
-            presentation: *ref_0
-            contextWindow: 1000000
-            maxTokens: 64000
-            reasoningEfforts: false
-            input:
-              - text
+              - image
           - id: gemini-3.6-flash-free
             name: gemini-3.6-flash-free
             presentation: *ref_0
@@ -121,8 +108,9 @@
             reasoningEfforts: false
             input:
               - text
+              - image
           - id: deepseek-v4.1-flash
-            name: deepseek-v4.1-flash
+            name: deepseek-v4.1-flash-1214
             presentation: &ref_1
               sectionId: writerx-premium
               sectionName: 专供模型（按用量）
@@ -142,20 +130,7 @@
               writerx.reasoning.label.max: Max
             input:
               - text
-          - id: hy4-flash
-            name: hy4-flash
-            presentation: *ref_1
-            contextWindow: 824000
-            maxTokens: 128000
-            reasoningEfforts:
-              'off': none
-              high: enabled
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: 'Off'
-              writerx.reasoning.label.high: Enabled
-            input:
-              - text
+              - image
           - id: glm-5.4
             name: glm-5.4
             presentation: *ref_1
@@ -172,6 +147,7 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: glm-5.3
             name: glm-5.3
             presentation: *ref_1
@@ -188,6 +164,7 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: glm-5.3-flash
             name: glm-5.3-flash
             presentation: *ref_1
@@ -204,6 +181,7 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: kimi-k3.1-pro
             name: kimi-k3.1-pro
             presentation: *ref_1
@@ -220,6 +198,7 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: doubao-seed-2.1-pro
             name: 豆包-2.1-pro
             presentation: *ref_1
@@ -238,6 +217,7 @@
               writerx.reasoning.label.high: High
             input:
               - text
+              - image
           - id: doubao-seed-2.1-turbo
             name: 豆包-2.1-turbo
             presentation: *ref_1
@@ -256,6 +236,7 @@
               writerx.reasoning.label.high: High
             input:
               - text
+              - image
           - id: doubao-seed-2.1-lite
             name: 豆包-2.1-lite
             presentation: *ref_1
@@ -274,6 +255,7 @@
               writerx.reasoning.label.high: High
             input:
               - text
+              - image
           - id: gpt-6.2-sol
             name: gpt-6.2-sol
             presentation: *ref_1
@@ -294,6 +276,7 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: gpt-6.2-astra
             name: gpt-6.2-astra
             presentation: *ref_1
@@ -314,14 +297,28 @@
               writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: gpt-6.3-astra
             name: gpt-6.3-astra
             presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
-            reasoningEfforts: false
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.medium: Medium
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.xhigh: Xhigh
+              writerx.reasoning.label.max: Max
             input:
               - text
+              - image
           - id: gemini-3.8-flash
             name: gemini-3.8-flash
             presentation: *ref_1
@@ -338,6 +335,7 @@
               writerx.reasoning.label.high: High
             input:
               - text
+              - image
           - id: gemini-4-hydrogen
             name: gemini-4-hydrogen
             presentation: *ref_1
@@ -356,6 +354,7 @@
               writerx.reasoning.label.xhigh: Xhigh
             input:
               - text
+              - image
           - id: gemini-4-carbon
             name: gemini-4-carbon
             presentation: *ref_1
@@ -372,6 +371,7 @@
               writerx.reasoning.label.high: High
             input:
               - text
+              - image
           - id: gemini-4-neon
             name: gemini-4-neon
             presentation: *ref_1
@@ -390,6 +390,7 @@
               writerx.reasoning.label.xhigh: Xhigh
             input:
               - text
+              - image
       m:
         displayName: 本地 Magnitude
         apiKeyEnv: MAG_KEY
@@ -1399,19 +1400,18 @@
             name: Muse Ember 1.1 Free
             contextWindow: 1048576
             maxTokens: 270000
+      openscale:
+        displayName: OpenScale
+        apiKeyEnv: OPENSCALE_API_KEY
+        api: anthropic-messages
+        baseURL: https://api.openscale.so/anthropic
+        models:
+          - id: deepseek/deepseek-v4.1-flash
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-14T07:31:17.712Z'
+    updatedAt: '2026-12-20T15:44:29.326Z'
     models:
-      - modelId: muse-ember-1.1
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
-        modelMaxOutputTokens: 128000
-      - modelId: deepseek-v4.1-flash-1017
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
-        modelMaxOutputTokens: 128000
       - modelId: subq-savant-1.4
         hubMaxInputChars: 1000000
         modelContextTokens: 3840000
@@ -1420,6 +1420,10 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 64000
+      - modelId: zhipu-glm-5.3-flash
+        hubMaxInputChars: 500000
+        modelContextTokens: 500000
+        modelMaxOutputTokens: 65000
       - modelId: deepseek-v4.1-flash-free
         hubMaxInputChars: 500000
         modelContextTokens: 500000
@@ -1428,10 +1432,6 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 128000
-      - modelId: hy4-preview-free
-        hubMaxInputChars: 1000000
-        modelContextTokens: 1000000
-        modelMaxOutputTokens: 64000
       - modelId: gemini-3.6-flash-free
         hubMaxInputChars: 500000
         modelContextTokens: 500000
@@ -1440,10 +1440,6 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 384000
-      - modelId: hy4-flash
-        hubMaxInputChars: 824000
-        modelContextTokens: 824000
-        modelMaxOutputTokens: 128000
       - modelId: glm-5.4
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
@@ -1502,9 +1498,8 @@
         modelMaxOutputTokens: 128000
 - id: agent-default-model
   config:
-    provider: opencode-2
-    model: deepseek-v4.1-flash
-    reasoningEffort: 'off'
+    provider: openscale
+    model: deepseek/deepseek-v4.1-flash
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
@@ -1662,7 +1657,7 @@
         handoffDir: .dsh/handoff
         agentPreset: ''
 - id: session-log-download
-  disabled: false
+  disabled: true
 - insert:
     - id: preset-redteam
       name: '@deepseek-ai/dsh-agent-preset'
@@ -1915,3 +1910,23 @@
 - insert:
     - id: character-cards
       name: '@writerx/dsh-client-ui-character-cards'
+- insert:
+    - id: sampler
+      name: '@local/dsh-sampler'
+- insert:
+    - id: mcp-codegraph
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: codegraph
+        command: H:\WriterXHermes\app\1007\node\node.exe
+        args:
+          - E:\NodePackages\node_modules\@colbymchenry\codegraph\npm-shim.js
+          - serve
+          - '--mcp'
+          - '--path'
+          - H:\WriterXHermes\app\1007\dsh\node_modules\@deepseek-ai
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
+        env:
+          CODEGRAPH_NO_DAEMON: '1'

@@ -1,7 +1,7 @@
 # 文件全量清单（_TREE.md）
 
 > 本文件由同步引擎自动生成，给外部 AI 一次读全结构。
-> 仓库：sunxiaohu66322/writerx-hermes-full · 文件数：463 · 总大小：11.9 MB
+> 仓库：sunxiaohu66322/writerx-hermes-full · 文件数：476 · 总大小：12.0 MB
 
 ```text
 
@@ -114,9 +114,15 @@
   decompose/tasks/f368d0cb-6cbb-4b13-abcd-5e2645d08128/task.json               2755 B
 
 [profile-hermes]
+  profile-hermes/.hermes/system-debug/debug-evidence.json                       199 B
+  profile-hermes/.hermes/system-debug/debug-report.md                          2266 B
+  profile-hermes/.hermes/system-debug/last-check.json                          2193 B
+  profile-hermes/.hermes/system-debug/syscheck.mjs                             4139 B
   profile-hermes/_resolve_test.mjs                                              693 B
-  profile-hermes/cordis.patch.yml                                             76366 B
+  profile-hermes/cordis.patch.yml                                             76652 B
   profile-hermes/cordis.yml                                                     223 B
+  profile-hermes/node_modules/@local/dsh-inkos-bridge/index.js                28929 B
+  profile-hermes/node_modules/@local/dsh-inkos-bridge/package.json              655 B
   profile-hermes/node_modules/@local/dsh-inkos-panel/client.js                45914 B
   profile-hermes/node_modules/@local/dsh-inkos-panel/lib/augment-focus.mjs    12331 B
   profile-hermes/node_modules/@local/dsh-inkos-panel/lib/index.js             70340 B
@@ -125,6 +131,8 @@
   profile-hermes/node_modules/@local/dsh-local-web/package.json                 558 B
   profile-hermes/node_modules/@local/dsh-ncse/lib/index.js                    13831 B
   profile-hermes/node_modules/@local/dsh-ncse/package.json                      393 B
+  profile-hermes/node_modules/@local/dsh-scene9136/index.js                   44038 B
+  profile-hermes/node_modules/@local/dsh-scene9136/package.json                 737 B
   profile-hermes/node_modules/@local/dsh-session-shift/LICENSE                 1086 B
   profile-hermes/node_modules/@local/dsh-session-shift/README.en.md           12001 B
   profile-hermes/node_modules/@local/dsh-session-shift/README.md              14063 B
@@ -155,8 +163,11 @@
   profile-hermes/plugins/armor-llm/package.json                                 496 B
   profile-hermes/plugins/armor-llm/proxy.mjs                                   6204 B
   profile-hermes/plugins/armor-llm/test/hook-smoke.mjs                         5276 B
+  profile-hermes/plugins/sampler/lib/index.js                                  9972 B
+  profile-hermes/plugins/sampler/package.json                                   409 B
   profile-hermes/plugins/scene-gate/lib/index.js                               4719 B
   profile-hermes/plugins/scene-gate/package.json                                397 B
+  profile-hermes/sampler.json                                                   447 B
 
 [skills]
   skills/_archive-repo-dev/_moved-20261020.txt                                  418 B
@@ -389,6 +400,8 @@
   skills/record-browser-gif/SKILL.md                                          14178 B
   skills/record-browser-gif/scripts/encode_gif.py                              9710 B
   skills/skin-developer/SKILL.md                                               7849 B
+  skills/system-debug/SKILL.md                                                 4000 B
+  skills/system-debug/syscheck.mjs                                             4139 B
   skills/thunder-download/SKILL.md                                             5802 B
   skills/writerx-book-flow/SKILL.md                                           10424 B
   skills/writerx-book-flow/flow.py                                            24968 B

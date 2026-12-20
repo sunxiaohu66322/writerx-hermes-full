@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-20T07:12:54.421Z",
+  "checks": [
+    {
+      "name": "存在 DSH_HOME",
+      "ok": true,
+      "detail": "F:\\Users\\Administrator\\AppData\\Roaming\\WriterX Hermes\\dsh-home"
+    },
+    {
+      "name": "存在 profile cordis.patch.yml",
+      "ok": true,
+      "detail": "F:\\Users\\Administrator\\AppData\\Roaming\\WriterX Hermes\\dsh-home\\profiles\\hermes\\cordis.patch.yml"
+    },
+    {
+      "name": "存在 sampler.json",
+      "ok": true,
+      "detail": "F:\\Users\\Administrator\\AppData\\Roaming\\WriterX Hermes\\dsh-home\\profiles\\hermes\\sampler.json"
+    },
+    {
+      "name": "存在 sampler 插件",
+      "ok": true
+    },
+    {
+      "name": "sampler.json 可解析",
+      "ok": true
+    },
+    {
+      "name": "temperature 已设",
+      "ok": true,
+      "detail": 0.6
+    },
+    {
+      "name": "topP 已设（但不一定生效）",
+      "ok": true,
+      "detail": 0.92
+    },
+    {
+      "name": "mcp-codegraph 配置存在",
+      "ok": true
+    },
+    {
+      "name": "serverName 是 codegraph",
+      "ok": true
+    },
+    {
+      "name": "agent-default-model provider openscale",
+      "ok": true
+    },
+    {
+      "name": "sampler.log 有记录",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-20T07:12:42.213Z\",\"route\":{\"provider\":\"openscale\",\"model\":\"deepseek/deepseek-v4.1-flash\"},\"hook\":\"llm/stream\",\"temperature\":0.6,\"ok\":true,\"via\":\""
+    },
+    {
+      "name": "sampler.log 有 llm/stream 行",
+      "ok": true
+    },
+    {
+      "name": "sampler.log 有 apply 行",
+      "ok": true
+    },
+    {
+      "name": "server.log 有 boot 行",
+      "ok": true,
+      "detail": "[2026-12-20T06:37:19.176Z] boot build=1007 version=1.3.0 runtime=e33.4.11-b1 trial=false previous=none rollback=none"
+    },
+    {
+      "name": "server.log 有 CodeGraph MCP 行（提示而非报错）",
+      "ok": true,
+      "detail": "[2026-12-20T07:07:56.895Z] [server:err] [CodeGraph MCP] File watcher active for H:\\Stable-Archive\\hermes-agents-panel — graph will auto-sync"
+    },
+    {
+      "name": "3876 端口可连接",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "total": 16,
+    "ok": 16,
+    "fail": 0
+  }
+}

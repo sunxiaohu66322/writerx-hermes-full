@@ -1,0 +1,16 @@
+{
+  "name": "@local/dsh-sampler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "写作采样参数：改 Temperature / Top-p / 频率惩罚 / 存在惩罚，写正文时按本章设定带进请求",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js"
+  ],
+  "license": "UNLICENSED"
+}
