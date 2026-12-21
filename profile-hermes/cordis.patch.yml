@@ -16,12 +16,48 @@
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: subq-savant-1.4
-            name: subq-savant-1.4
+          - id: deepseek-v4.1-flash-1214
+            name: deepseek-v4.1-flash-1214
             presentation: &ref_0
               sectionId: writerx-free
               sectionName: 免费模型
               sectionOrder: 0
+            contextWindow: 500000
+            maxTokens: 128000
+            reasoningEfforts:
+              'off': none
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.off: 'Off'
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: glm-5.4
+            name: glm-5.4
+            presentation: *ref_0
+            contextWindow: 1000000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: subq-savant-1.4
+            name: subq-savant-1.4
+            presentation: *ref_0
             contextWindow: 3840000
             maxTokens: 128000
             reasoningEfforts:
@@ -49,23 +85,6 @@
             metadata:
               writerx.reasoning.parameter: reasoning_effort
               writerx.reasoning.label.off: 'Off'
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.max: Max
-            input:
-              - text
-              - image
-          - id: zhipu-glm-5.3-flash
-            name: glm-5.3-flash
-            presentation: *ref_0
-            contextWindow: 500000
-            maxTokens: 65000
-            reasoningEfforts:
-              low: low
-              high: high
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.high: High
               writerx.reasoning.label.max: Max
@@ -131,20 +150,39 @@
             input:
               - text
               - image
-          - id: glm-5.4
-            name: glm-5.4
+          - id: minimax-m4
+            name: minimax-m4
             presentation: *ref_1
-            contextWindow: 1000000
+            contextWindow: 824000
             maxTokens: 128000
             reasoningEfforts:
               low: low
+              medium: medium
               high: high
+              xhigh: xhigh
               max: max
             metadata:
               writerx.reasoning.parameter: reasoning_effort
               writerx.reasoning.label.low: Low
+              writerx.reasoning.label.medium: Medium
               writerx.reasoning.label.high: High
+              writerx.reasoning.label.xhigh: Xhigh
               writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: hy4-flash
+            name: hy4-flash
+            presentation: *ref_1
+            contextWindow: 824000
+            maxTokens: 128000
+            reasoningEfforts:
+              'off': none
+              high: enabled
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.off: 'Off'
+              writerx.reasoning.label.high: Enabled
             input:
               - text
               - image
@@ -333,6 +371,15 @@
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.medium: Medium
               writerx.reasoning.label.high: High
+            input:
+              - text
+              - image
+          - id: gemini-4-helium
+            name: gemini-4-helium
+            presentation: *ref_1
+            contextWindow: 824000
+            maxTokens: 128000
+            reasoningEfforts: false
             input:
               - text
               - image
@@ -1410,8 +1457,16 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-20T15:44:29.326Z'
+    updatedAt: '2026-12-21T08:18:35.797Z'
     models:
+      - modelId: deepseek-v4.1-flash-1214
+        hubMaxInputChars: 500000
+        modelContextTokens: 500000
+        modelMaxOutputTokens: 128000
+      - modelId: glm-5.4
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
+        modelMaxOutputTokens: 128000
       - modelId: subq-savant-1.4
         hubMaxInputChars: 1000000
         modelContextTokens: 3840000
@@ -1420,10 +1475,6 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 64000
-      - modelId: zhipu-glm-5.3-flash
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
-        modelMaxOutputTokens: 65000
       - modelId: deepseek-v4.1-flash-free
         hubMaxInputChars: 500000
         modelContextTokens: 500000
@@ -1440,9 +1491,13 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 384000
-      - modelId: glm-5.4
-        hubMaxInputChars: 1000000
-        modelContextTokens: 1000000
+      - modelId: minimax-m4
+        hubMaxInputChars: 824000
+        modelContextTokens: 824000
+        modelMaxOutputTokens: 128000
+      - modelId: hy4-flash
+        hubMaxInputChars: 824000
+        modelContextTokens: 824000
         modelMaxOutputTokens: 128000
       - modelId: glm-5.3
         hubMaxInputChars: 1000000
@@ -1484,6 +1539,10 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 65000
+      - modelId: gemini-4-helium
+        hubMaxInputChars: 824000
+        modelContextTokens: 824000
+        modelMaxOutputTokens: 128000
       - modelId: gemini-4-hydrogen
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
