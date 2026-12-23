@@ -1,0 +1,16 @@
+{
+  "name": "@local/dsh-ctxmode-writer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WriterX Hermes 专用 context-mode 桥：正文 read 完全不动，仅把很大的非正文工具输出（>16 KiB）交给 context-mode 入库并换短指针。",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js"
+  ],
+  "license": "UNLICENSED"
+}

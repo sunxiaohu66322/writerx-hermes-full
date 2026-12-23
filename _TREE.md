@@ -1,7 +1,7 @@
 # 文件全量清单（_TREE.md）
 
 > 本文件由同步引擎自动生成，给外部 AI 一次读全结构。
-> 仓库：sunxiaohu66322/writerx-hermes-full · 文件数：476 · 总大小：12.0 MB
+> 仓库：sunxiaohu66322/writerx-hermes-full · 文件数：479 · 总大小：12.0 MB
 
 ```text
 
@@ -119,7 +119,7 @@
   profile-hermes/.hermes/system-debug/last-check.json                          2193 B
   profile-hermes/.hermes/system-debug/syscheck.mjs                             4139 B
   profile-hermes/_resolve_test.mjs                                              693 B
-  profile-hermes/cordis.patch.yml                                             78595 B
+  profile-hermes/cordis.patch.yml                                             79928 B
   profile-hermes/cordis.yml                                                     223 B
   profile-hermes/node_modules/@local/dsh-inkos-bridge/index.js                28929 B
   profile-hermes/node_modules/@local/dsh-inkos-bridge/package.json              655 B
@@ -163,6 +163,9 @@
   profile-hermes/plugins/armor-llm/package.json                                 496 B
   profile-hermes/plugins/armor-llm/proxy.mjs                                   6204 B
   profile-hermes/plugins/armor-llm/test/hook-smoke.mjs                         5276 B
+  profile-hermes/plugins/context-mode-writer/lib/index.js                      8264 B
+  profile-hermes/plugins/context-mode-writer/package.json                       461 B
+  profile-hermes/plugins/context-mode-writer/verify.mjs                        2745 B
   profile-hermes/plugins/sampler/lib/index.js                                  9972 B
   profile-hermes/plugins/sampler/package.json                                   409 B
   profile-hermes/plugins/scene-gate/lib/index.js                               4719 B

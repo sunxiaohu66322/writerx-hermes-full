@@ -1989,3 +1989,35 @@
         failOnStartupError: false
         env:
           CODEGRAPH_NO_DAEMON: '1'
+
+# context-mode for WriterX Hermes (中篇小说/长篇检索辅助；正文 read 完全不动)
+# 备份：cordis.patch.yml.bak-ctxmode-20261222-220735
+# 回滚：删掉下面这段，或把两行 disabled 改成 true，然后重启 WriterX Hermes。
+- insert:
+    - id: mcp-context-mode-writer
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: context-mode
+        command: 'C:\Program Files\nodejs\node.exe'
+        args:
+          - 'E:\NodePackages\node_modules\context-mode\server.mjs'
+          - '--agent'
+          - 'claude-code'
+        cwd: 'G:\Users\Administrator\Documents\WriterX'
+        env:
+          CONTEXT_MODE_DATA_DIR: 'D:\DSH_Cache\context-mode-writer'
+          PATH: !!js "'D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;' + process.env.PATH"
+        toolCallTimeoutMs: 600000
+        failOnStartupError: false
+    - id: plugin-ctxmode-writer
+      name: '@local/dsh-ctxmode-writer'
+      config:
+        enabled: true
+        node: 'C:\Program Files\nodejs\node.exe'
+        hook: 'E:\NodePackages\node_modules\context-mode\hook.mjs'
+        dataDir: 'D:\DSH_Cache\context-mode-writer'
+        gitBashBin: 'D:\Tools\git-mini\usr\bin'
+        projectDir: 'G:\Users\Administrator\Documents\WriterX'
+        replaceTriggerBytes: 16384
+        timeoutMs: 5000
