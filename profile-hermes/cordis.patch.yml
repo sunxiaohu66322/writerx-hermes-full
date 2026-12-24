@@ -17,7 +17,7 @@
           supportsDeveloperRole: false
         models:
           - id: deepseek-v4.1-flash-1214
-            name: deepseek-v4.1-flash-1214
+            name: DeepSeek V4.1 Flash 1214
             presentation: &ref_0
               sectionId: writerx-free
               sectionName: 免费模型
@@ -38,42 +38,8 @@
             input:
               - text
               - image
-          - id: glm-5.4
-            name: glm-5.4
-            presentation: *ref_0
-            contextWindow: 1000000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              high: high
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.max: Max
-            input:
-              - text
-              - image
-          - id: subq-savant-1.4
-            name: subq-savant-1.4
-            presentation: *ref_0
-            contextWindow: 3840000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              high: high
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.max: Max
-            input:
-              - text
-              - image
           - id: writerx-free
-            name: writerx-free
+            name: WriterX Free Router
             presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 64000
@@ -92,7 +58,7 @@
               - text
               - image
           - id: deepseek-v4.1-flash-free
-            name: deepseek-v4.1-flash-1214-free
+            name: DeepSeek V4.1 Flash 1214 Free
             presentation: *ref_0
             contextWindow: 500000
             maxTokens: 128000
@@ -111,7 +77,7 @@
               - text
               - image
           - id: glm-5.3-flash-free
-            name: glm-5.3-flash-free
+            name: GLM 5.3 Flash Free
             presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 128000
@@ -120,7 +86,7 @@
               - text
               - image
           - id: gemini-3.6-flash-free
-            name: gemini-3.6-flash-free
+            name: Gemini 3.6 Flash Free
             presentation: *ref_0
             contextWindow: 500000
             maxTokens: 65000
@@ -129,7 +95,7 @@
               - text
               - image
           - id: deepseek-v4.1-flash
-            name: deepseek-v4.1-flash-1214
+            name: DeepSeek V4.1 Flash 1214
             presentation: &ref_1
               sectionId: writerx-premium
               sectionName: 专供模型（按用量）
@@ -151,7 +117,7 @@
               - text
               - image
           - id: minimax-m4
-            name: minimax-m4
+            name: MiniMax M4
             presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
@@ -171,23 +137,34 @@
             input:
               - text
               - image
-          - id: hy4-flash
-            name: hy4-flash
+          - id: subq-savant-1.5
+            name: Subq Savant 1.5
             presentation: *ref_1
-            contextWindow: 824000
+            contextWindow: 3840000
             maxTokens: 128000
-            reasoningEfforts:
-              'off': none
-              high: enabled
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: 'Off'
-              writerx.reasoning.label.high: Enabled
+            reasoningEfforts: false
             input:
               - text
               - image
-          - id: glm-5.3
-            name: glm-5.3
+          - id: subq-savant-1.4
+            name: Subq Savant 1.4
+            presentation: *ref_1
+            contextWindow: 3840000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: glm-5.4
+            name: GLM 5.4
             presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
@@ -204,7 +181,7 @@
               - text
               - image
           - id: glm-5.3-flash
-            name: glm-5.3-flash
+            name: GLM 5.3 Flash
             presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
@@ -220,8 +197,17 @@
             input:
               - text
               - image
+          - id: kimi-k3.2-flash
+            name: Kimi K3.2 Flash
+            presentation: *ref_1
+            contextWindow: 1000000
+            maxTokens: 128000
+            reasoningEfforts: false
+            input:
+              - text
+              - image
           - id: kimi-k3.1-pro
-            name: kimi-k3.1-pro
+            name: Kimi K3.1 Pro
             presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
@@ -238,7 +224,7 @@
               - text
               - image
           - id: doubao-seed-2.1-pro
-            name: 豆包-2.1-pro
+            name: 豆包 2.1 Pro
             presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 256000
@@ -257,7 +243,7 @@
               - text
               - image
           - id: doubao-seed-2.1-turbo
-            name: 豆包-2.1-turbo
+            name: 豆包 2.1 Turbo
             presentation: *ref_1
             contextWindow: 200000
             maxTokens: 256000
@@ -276,7 +262,7 @@
               - text
               - image
           - id: doubao-seed-2.1-lite
-            name: 豆包-2.1-lite
+            name: 豆包 2.1 Lite
             presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 256000
@@ -295,28 +281,7 @@
               - text
               - image
           - id: gpt-6.2-sol
-            name: gpt-6.2-sol
-            presentation: *ref_1
-            contextWindow: 824000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-              xhigh: xhigh
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.medium: Medium
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.xhigh: Xhigh
-              writerx.reasoning.label.max: Max
-            input:
-              - text
-              - image
-          - id: gpt-6.2-astra
-            name: gpt-6.2-astra
+            name: GPT 6.2 Sol
             presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
@@ -337,7 +302,7 @@
               - text
               - image
           - id: gpt-6.3-astra
-            name: gpt-6.3-astra
+            name: GPT 6.3 Astra
             presentation: *ref_1
             contextWindow: 824000
             maxTokens: 128000
@@ -358,7 +323,7 @@
               - text
               - image
           - id: gemini-3.8-flash
-            name: gemini-3.8-flash
+            name: Gemini 3.8 Flash
             presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 65000
@@ -375,19 +340,19 @@
               - text
               - image
           - id: gemini-4-helium
-            name: gemini-4-helium
+            name: Gemini Helium
             presentation: *ref_1
-            contextWindow: 824000
-            maxTokens: 128000
+            contextWindow: 1000000
+            maxTokens: 65535
             reasoningEfforts: false
             input:
               - text
               - image
           - id: gemini-4-hydrogen
-            name: gemini-4-hydrogen
+            name: Gemini Hydrogen
             presentation: *ref_1
             contextWindow: 1000000
-            maxTokens: 128000
+            maxTokens: 65535
             reasoningEfforts:
               low: low
               medium: medium
@@ -402,11 +367,28 @@
             input:
               - text
               - image
-          - id: gemini-4-carbon
-            name: gemini-4-carbon
+          - id: gemini-4-argon
+            name: Gemini Argon
             presentation: *ref_1
             contextWindow: 1000000
-            maxTokens: 128000
+            maxTokens: 65535
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.medium: Medium
+              writerx.reasoning.label.high: High
+            input:
+              - text
+              - image
+          - id: gemini-4-carbon
+            name: Gemini Carbon
+            presentation: *ref_1
+            contextWindow: 1000000
+            maxTokens: 65535
             reasoningEfforts:
               low: low
               medium: medium
@@ -420,10 +402,10 @@
               - text
               - image
           - id: gemini-4-neon
-            name: gemini-4-neon
+            name: Gemini Neon
             presentation: *ref_1
             contextWindow: 1000000
-            maxTokens: 128000
+            maxTokens: 65535
             reasoningEfforts:
               low: low
               medium: medium
@@ -1457,19 +1439,11 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-21T08:18:35.797Z'
+    updatedAt: '2026-12-24T09:12:45.192Z'
     models:
       - modelId: deepseek-v4.1-flash-1214
         hubMaxInputChars: 500000
         modelContextTokens: 500000
-        modelMaxOutputTokens: 128000
-      - modelId: glm-5.4
-        hubMaxInputChars: 1000000
-        modelContextTokens: 1000000
-        modelMaxOutputTokens: 128000
-      - modelId: subq-savant-1.4
-        hubMaxInputChars: 1000000
-        modelContextTokens: 3840000
         modelMaxOutputTokens: 128000
       - modelId: writerx-free
         hubMaxInputChars: 1000000
@@ -1495,15 +1469,23 @@
         hubMaxInputChars: 824000
         modelContextTokens: 824000
         modelMaxOutputTokens: 128000
-      - modelId: hy4-flash
-        hubMaxInputChars: 824000
-        modelContextTokens: 824000
+      - modelId: subq-savant-1.5
+        hubMaxInputChars: 3840000
+        modelContextTokens: 3840000
         modelMaxOutputTokens: 128000
-      - modelId: glm-5.3
+      - modelId: subq-savant-1.4
+        hubMaxInputChars: 1000000
+        modelContextTokens: 3840000
+        modelMaxOutputTokens: 128000
+      - modelId: glm-5.4
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 128000
       - modelId: glm-5.3-flash
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
+        modelMaxOutputTokens: 128000
+      - modelId: kimi-k3.2-flash
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 128000
@@ -1527,10 +1509,6 @@
         hubMaxInputChars: 824000
         modelContextTokens: 824000
         modelMaxOutputTokens: 128000
-      - modelId: gpt-6.2-astra
-        hubMaxInputChars: 824000
-        modelContextTokens: 824000
-        modelMaxOutputTokens: 128000
       - modelId: gpt-6.3-astra
         hubMaxInputChars: 824000
         modelContextTokens: 824000
@@ -1540,21 +1518,25 @@
         modelContextTokens: 1000000
         modelMaxOutputTokens: 65000
       - modelId: gemini-4-helium
-        hubMaxInputChars: 824000
-        modelContextTokens: 824000
-        modelMaxOutputTokens: 128000
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
+        modelMaxOutputTokens: 65535
       - modelId: gemini-4-hydrogen
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
-        modelMaxOutputTokens: 128000
+        modelMaxOutputTokens: 65535
+      - modelId: gemini-4-argon
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
+        modelMaxOutputTokens: 65535
       - modelId: gemini-4-carbon
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
-        modelMaxOutputTokens: 128000
+        modelMaxOutputTokens: 65535
       - modelId: gemini-4-neon
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
-        modelMaxOutputTokens: 128000
+        modelMaxOutputTokens: 65535
 - id: agent-default-model
   config:
     provider: openscale
@@ -1989,35 +1971,31 @@
         failOnStartupError: false
         env:
           CODEGRAPH_NO_DAEMON: '1'
-
-# context-mode for WriterX Hermes (中篇小说/长篇检索辅助；正文 read 完全不动)
-# 备份：cordis.patch.yml.bak-ctxmode-20261222-220735
-# 回滚：删掉下面这段，或把两行 disabled 改成 true，然后重启 WriterX Hermes。
 - insert:
     - id: mcp-context-mode-writer
       name: '@deepseek-ai/dsh-mcp-client'
       config:
         transport: stdio
         serverName: context-mode
-        command: 'C:\Program Files\nodejs\node.exe'
+        command: C:\Program Files\nodejs\node.exe
         args:
-          - 'E:\NodePackages\node_modules\context-mode\server.mjs'
+          - E:\NodePackages\node_modules\context-mode\server.mjs
           - '--agent'
-          - 'claude-code'
-        cwd: 'G:\Users\Administrator\Documents\WriterX'
+          - claude-code
+        cwd: G:\Users\Administrator\Documents\WriterX
         env:
-          CONTEXT_MODE_DATA_DIR: 'D:\DSH_Cache\context-mode-writer'
-          PATH: !!js "'D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;' + process.env.PATH"
+          CONTEXT_MODE_DATA_DIR: D:\DSH_Cache\context-mode-writer
+          PATH: !!js '''D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;'' + process.env.PATH'
         toolCallTimeoutMs: 600000
         failOnStartupError: false
     - id: plugin-ctxmode-writer
       name: '@local/dsh-ctxmode-writer'
       config:
         enabled: true
-        node: 'C:\Program Files\nodejs\node.exe'
-        hook: 'E:\NodePackages\node_modules\context-mode\hook.mjs'
-        dataDir: 'D:\DSH_Cache\context-mode-writer'
-        gitBashBin: 'D:\Tools\git-mini\usr\bin'
-        projectDir: 'G:\Users\Administrator\Documents\WriterX'
+        node: C:\Program Files\nodejs\node.exe
+        hook: E:\NodePackages\node_modules\context-mode\hook.mjs
+        dataDir: D:\DSH_Cache\context-mode-writer
+        gitBashBin: D:\Tools\git-mini\usr\bin
+        projectDir: G:\Users\Administrator\Documents\WriterX
         replaceTriggerBytes: 16384
         timeoutMs: 5000
