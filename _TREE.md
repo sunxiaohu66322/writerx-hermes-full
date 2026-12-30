@@ -119,7 +119,7 @@
   profile-hermes/.hermes/system-debug/last-check.json                          2193 B
   profile-hermes/.hermes/system-debug/syscheck.mjs                             4139 B
   profile-hermes/_resolve_test.mjs                                              693 B
-  profile-hermes/cordis.patch.yml                                             79032 B
+  profile-hermes/cordis.patch.yml                                             82697 B
   profile-hermes/cordis.yml                                                     223 B
   profile-hermes/node_modules/@local/dsh-inkos-bridge/index.js                28929 B
   profile-hermes/node_modules/@local/dsh-inkos-bridge/package.json              655 B

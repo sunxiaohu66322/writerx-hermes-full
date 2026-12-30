@@ -86,7 +86,7 @@ const PRODUCT = {
   windowTitle: 'WriterX Hermes — AI 写作工作台',
   defaultPort: 3876,   // first port to try
   maxPortRetries: 20,  // consecutive ports after that
-  startupTimeoutMs: 60_000,
+  startupTimeoutMs: 180000,
   // Engine starts that end without readiness (a crash, a hang) before the start fails: another port does
   // not help with those. A port someone else took (EADDRINUSE) does not count.
   maxEngineStarts: 2,

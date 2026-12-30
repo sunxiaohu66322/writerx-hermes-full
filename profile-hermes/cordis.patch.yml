@@ -16,31 +16,12 @@
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: deepseek-v4.1-flash-1214
-            name: DeepSeek V4.1 Flash 1214
+          - id: writerx-free
+            name: WriterX Free Router
             presentation: &ref_0
               sectionId: writerx-free
               sectionName: 免费模型
               sectionOrder: 0
-            contextWindow: 500000
-            maxTokens: 128000
-            reasoningEfforts:
-              'off': none
-              low: low
-              high: high
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: 'Off'
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.max: Max
-            input:
-              - text
-              - image
-          - id: writerx-free
-            name: WriterX Free Router
-            presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 64000
             reasoningEfforts:
@@ -94,12 +75,59 @@
             input:
               - text
               - image
-          - id: deepseek-v4.1-flash
+          - id: qwen4-35b-a3b-free
+            name: Qwen4 35B
+            presentation: *ref_0
+            contextWindow: 272000
+            maxTokens: 65335
+            reasoningEfforts: false
+            input:
+              - text
+              - image
+          - id: deepseek-v4.1-flash-1214
             name: DeepSeek V4.1 Flash 1214
+            presentation: *ref_0
+            contextWindow: 500000
+            maxTokens: 128000
+            reasoningEfforts:
+              'off': none
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.off: 'Off'
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: deepseek-v4.1-flash-eco-1214
+            name: Deepseek V4.1 Flash Eco 1214
             presentation: &ref_1
               sectionId: writerx-premium
               sectionName: 专供模型（按用量）
               sectionOrder: 1
+            contextWindow: 1000000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+              'off': none
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+              writerx.reasoning.label.off: 'Off'
+            input:
+              - text
+              - image
+          - id: deepseek-v4.1-flash
+            name: DeepSeek V4.1 Flash 1214
+            presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 384000
             reasoningEfforts:
@@ -113,6 +141,21 @@
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.high: High
               writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: hy4.1-flash
+            name: Hy4.1 Flash
+            presentation: *ref_1
+            contextWindow: 1000000
+            maxTokens: 128000
+            reasoningEfforts:
+              'off': none
+              high: enabled
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.off: 'Off'
+              writerx.reasoning.label.high: Enabled
             input:
               - text
               - image
@@ -133,32 +176,6 @@
               writerx.reasoning.label.medium: Medium
               writerx.reasoning.label.high: High
               writerx.reasoning.label.xhigh: Xhigh
-              writerx.reasoning.label.max: Max
-            input:
-              - text
-              - image
-          - id: subq-savant-1.5
-            name: Subq Savant 1.5
-            presentation: *ref_1
-            contextWindow: 3840000
-            maxTokens: 128000
-            reasoningEfforts: false
-            input:
-              - text
-              - image
-          - id: subq-savant-1.4
-            name: Subq Savant 1.4
-            presentation: *ref_1
-            contextWindow: 3840000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              high: high
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.high: High
               writerx.reasoning.label.max: Max
             input:
               - text
@@ -197,12 +214,37 @@
             input:
               - text
               - image
+          - id: kimi-k3.2-flash-eco
+            name: Kimi K3.2 Flash Eco
+            presentation: *ref_1
+            contextWindow: 1000000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
           - id: kimi-k3.2-flash
             name: Kimi K3.2 Flash
             presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 128000
-            reasoningEfforts: false
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
             input:
               - text
               - image
@@ -220,6 +262,15 @@
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.high: High
               writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: doubao-seed-2.2-turbo
+            name: 豆包 2.2 Turbo
+            presentation: *ref_1
+            contextWindow: 1000000
+            maxTokens: 128000
+            reasoningEfforts: false
             input:
               - text
               - image
@@ -277,6 +328,63 @@
               writerx.reasoning.label.low: Low
               writerx.reasoning.label.medium: Medium
               writerx.reasoning.label.high: High
+            input:
+              - text
+              - image
+          - id: subq-savant-1.5
+            name: Subq Savant 1.5
+            presentation: *ref_1
+            contextWindow: 3840000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: subq-savant-1.4
+            name: Subq Savant 1.4
+            presentation: *ref_1
+            contextWindow: 3840000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: gpt-6.1-terra
+            name: GPT 6.1 Terra
+            presentation: *ref_1
+            contextWindow: 1000000
+            maxTokens: 128000
+            reasoningEfforts:
+              'off': none
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.off: 'Off'
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.medium: Medium
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.xhigh: Xhigh
+              writerx.reasoning.label.max: Max
             input:
               - text
               - image
@@ -344,7 +452,17 @@
             presentation: *ref_1
             contextWindow: 1000000
             maxTokens: 65535
-            reasoningEfforts: false
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.medium: Medium
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.xhigh: Xhigh
             input:
               - text
               - image
@@ -420,58 +538,21 @@
             input:
               - text
               - image
-      m:
-        displayName: 本地 Magnitude
-        apiKeyEnv: MAG_KEY
+      ollama:
+        displayName: 本地 Ollama
+        apiKeyEnv: OLLAMA_API_KEY
         api: openai-completions
-        baseURL: http://127.0.0.1:10100/inference/v1
+        baseURL: http://127.0.0.1:11434/v1
         compat:
           maxTokensField: max_tokens
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: local:joyfox-qwen3.6-35b-a3b-rp-aggressive-q4_k_m:69f2a58490a1
-            name: JoyFox Qwen3.6 35B RP（Magnitude）
-            contextWindow: 262144
-            maxTokens: 16384
-      mllama:
-        displayName: 本地 llama.cpp
-        apiKey: none
-        api: openai-completions
-        baseURL: http://127.0.0.1:8080/v1
-        compat:
-          maxTokensField: max_tokens
-          supportsStore: false
-          supportsDeveloperRole: false
-        models:
-          - id: joyfox-35b
-            name: JoyFox Qwen3.6 35B RP（llama.cpp）
+          - id: qwen3.5-9b-ultra-uncensored-heretic-v2:latest
+            name: 千问3.5 9B 主写作（Ollama）
             contextWindow: 32768
             maxTokens: 8192
-      strata:
-        displayName: Strata
-        apiKeyEnv: STRATA_API_KEY
-        api: openai-completions
-        baseURL: http://127.0.0.1:8080/v1
-        streamIdleTimeoutMs: 900000
-        compat:
-          maxTokensField: max_tokens
-          supportsStore: false
-          supportsDeveloperRole: false
-        models:
-          - metadata:
-              writerx.reasoning.disabled: 'true'
-            compat:
-              chatTemplateKwargs:
-                enable_thinking: false
-              chatTemplateArgs: {}
-            id: qwen3.6-35b-a3b-custom-joyfox-qwen3-6-35b-a3b-rp-aggressive
-            name: JoyFox Qwen3.6-35B-A3B（RP）· Strata
-            contextWindow: 65536
-            maxTokens: 32768
             reasoningEfforts: false
-            input:
-              - text
       commandcode:
         displayName: commandcode
         apiKeyEnv: COMMANDCODE_API_KEY
@@ -1439,12 +1520,8 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-24T09:12:45.192Z'
+    updatedAt: '2026-12-29T09:27:27.720Z'
     models:
-      - modelId: deepseek-v4.1-flash-1214
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
-        modelMaxOutputTokens: 128000
       - modelId: writerx-free
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
@@ -1461,27 +1538,39 @@
         hubMaxInputChars: 500000
         modelContextTokens: 500000
         modelMaxOutputTokens: 65000
+      - modelId: qwen4-35b-a3b-free
+        hubMaxInputChars: 272000
+        modelContextTokens: 272000
+        modelMaxOutputTokens: 65335
+      - modelId: deepseek-v4.1-flash-1214
+        hubMaxInputChars: 500000
+        modelContextTokens: 500000
+        modelMaxOutputTokens: 128000
+      - modelId: deepseek-v4.1-flash-eco-1214
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
+        modelMaxOutputTokens: 128000
       - modelId: deepseek-v4.1-flash
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 384000
+      - modelId: hy4.1-flash
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
+        modelMaxOutputTokens: 128000
       - modelId: minimax-m4
         hubMaxInputChars: 824000
         modelContextTokens: 824000
-        modelMaxOutputTokens: 128000
-      - modelId: subq-savant-1.5
-        hubMaxInputChars: 3840000
-        modelContextTokens: 3840000
-        modelMaxOutputTokens: 128000
-      - modelId: subq-savant-1.4
-        hubMaxInputChars: 1000000
-        modelContextTokens: 3840000
         modelMaxOutputTokens: 128000
       - modelId: glm-5.4
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 128000
       - modelId: glm-5.3-flash
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
+        modelMaxOutputTokens: 128000
+      - modelId: kimi-k3.2-flash-eco
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 128000
@@ -1492,6 +1581,10 @@
       - modelId: kimi-k3.1-pro
         hubMaxInputChars: 824000
         modelContextTokens: 824000
+        modelMaxOutputTokens: 128000
+      - modelId: doubao-seed-2.2-turbo
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
         modelMaxOutputTokens: 128000
       - modelId: doubao-seed-2.1-pro
         hubMaxInputChars: 1000000
@@ -1505,6 +1598,18 @@
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
         modelMaxOutputTokens: 256000
+      - modelId: subq-savant-1.5
+        hubMaxInputChars: 3840000
+        modelContextTokens: 3840000
+        modelMaxOutputTokens: 128000
+      - modelId: subq-savant-1.4
+        hubMaxInputChars: 1000000
+        modelContextTokens: 3840000
+        modelMaxOutputTokens: 128000
+      - modelId: gpt-6.1-terra
+        hubMaxInputChars: 1000000
+        modelContextTokens: 1000000
+        modelMaxOutputTokens: 128000
       - modelId: gpt-6.2-sol
         hubMaxInputChars: 824000
         modelContextTokens: 824000
@@ -1549,7 +1654,8 @@
     - id: armor-llm
       name: '@local/dsh-armor-llm'
       config:
-        file: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
+        file: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
     - id: inkos-bridge
       name: '@local/dsh-inkos-bridge'
       config:
@@ -1650,7 +1756,8 @@
         timeoutMs: 20000
         inkosRoot: G:\Users\Administrator\Documents\deepseek-harness\default-workspace\_WriterX升级-阶段0.5-20261109\_iso\scene9136\_isobooks
         libraryRoot: F:\Users\Administrator\Documents\WriterX\作品
-        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\scene9136\state.json
+        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\scene9136\state.json
         keepBackup: 10
 - id: web
   name: '@deepseek-ai/dsh-web'
@@ -1671,7 +1778,8 @@
     - id: graph-memory
       name: graph-memory/dsh
       config:
-        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\graph-memory\graph-memory.db
+        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\graph-memory\graph-memory.db
         dbBusyTimeoutMs: 5000
         extractionEnabled: true
         recallEnabled: true
@@ -1705,7 +1813,8 @@
       config:
         id: redteam
         name: 红队模式
-        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 + 信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
+        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 +
+          信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
         plugins:
           - id: persona
             name: '@deepseek-ai/dsh-persona'
@@ -1985,7 +2094,8 @@
         cwd: G:\Users\Administrator\Documents\WriterX
         env:
           CONTEXT_MODE_DATA_DIR: D:\DSH_Cache\context-mode-writer
-          PATH: !!js '''D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;'' + process.env.PATH'
+          PATH: !!js '''D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;'' +
+            process.env.PATH'
         toolCallTimeoutMs: 600000
         failOnStartupError: false
     - id: plugin-ctxmode-writer
