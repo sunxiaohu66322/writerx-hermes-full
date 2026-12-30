@@ -84,25 +84,6 @@
             input:
               - text
               - image
-          - id: deepseek-v4.1-flash-1214
-            name: DeepSeek V4.1 Flash 1214
-            presentation: *ref_0
-            contextWindow: 500000
-            maxTokens: 128000
-            reasoningEfforts:
-              'off': none
-              low: low
-              high: high
-              max: max
-            metadata:
-              writerx.reasoning.parameter: reasoning_effort
-              writerx.reasoning.label.off: 'Off'
-              writerx.reasoning.label.low: Low
-              writerx.reasoning.label.high: High
-              writerx.reasoning.label.max: Max
-            input:
-              - text
-              - image
           - id: deepseek-v4.1-flash-eco-1214
             name: Deepseek V4.1 Flash Eco 1214
             presentation: &ref_1
@@ -552,6 +533,21 @@
             name: 千问3.5 9B 主写作（Ollama）
             contextWindow: 32768
             maxTokens: 8192
+            reasoningEfforts: false
+      polystrata-gemma4:
+        displayName: PolyStrata · Gemma4-26B Uncensored (128K)
+        apiKeyEnv: OLLAMA_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8082/v1
+        compat:
+          maxTokensField: max_tokens
+          supportsStore: false
+          supportsDeveloperRole: false
+        models:
+          - id: gemma4-26b-uncensored
+            name: Gemma4-26B-Uncensored 128K FP16
+            contextWindow: 131072
+            maxTokens: 16384
             reasoningEfforts: false
       commandcode:
         displayName: commandcode
@@ -1520,7 +1516,7 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-29T09:27:27.720Z'
+    updatedAt: '2026-12-30T16:01:13.049Z'
     models:
       - modelId: writerx-free
         hubMaxInputChars: 1000000
@@ -1542,10 +1538,6 @@
         hubMaxInputChars: 272000
         modelContextTokens: 272000
         modelMaxOutputTokens: 65335
-      - modelId: deepseek-v4.1-flash-1214
-        hubMaxInputChars: 500000
-        modelContextTokens: 500000
-        modelMaxOutputTokens: 128000
       - modelId: deepseek-v4.1-flash-eco-1214
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
@@ -1644,8 +1636,8 @@
         modelMaxOutputTokens: 65535
 - id: agent-default-model
   config:
-    provider: openscale
-    model: deepseek/deepseek-v4.1-flash
+    provider: polystrata-gemma4
+    model: gemma4-26b-uncensored
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
@@ -1654,8 +1646,7 @@
     - id: armor-llm
       name: '@local/dsh-armor-llm'
       config:
-        file: F:\Users\Administrator\AppData\Roaming\WriterX
-          Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
+        file: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
     - id: inkos-bridge
       name: '@local/dsh-inkos-bridge'
       config:
@@ -1756,8 +1747,7 @@
         timeoutMs: 20000
         inkosRoot: G:\Users\Administrator\Documents\deepseek-harness\default-workspace\_WriterX升级-阶段0.5-20261109\_iso\scene9136\_isobooks
         libraryRoot: F:\Users\Administrator\Documents\WriterX\作品
-        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX
-          Hermes\dsh-home\scene9136\state.json
+        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\scene9136\state.json
         keepBackup: 10
 - id: web
   name: '@deepseek-ai/dsh-web'
@@ -1778,8 +1768,7 @@
     - id: graph-memory
       name: graph-memory/dsh
       config:
-        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX
-          Hermes\dsh-home\graph-memory\graph-memory.db
+        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\graph-memory\graph-memory.db
         dbBusyTimeoutMs: 5000
         extractionEnabled: true
         recallEnabled: true
@@ -1813,8 +1802,7 @@
       config:
         id: redteam
         name: 红队模式
-        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 +
-          信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
+        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 + 信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
         plugins:
           - id: persona
             name: '@deepseek-ai/dsh-persona'
@@ -2094,8 +2082,7 @@
         cwd: G:\Users\Administrator\Documents\WriterX
         env:
           CONTEXT_MODE_DATA_DIR: D:\DSH_Cache\context-mode-writer
-          PATH: !!js '''D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;'' +
-            process.env.PATH'
+          PATH: !!js '''D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;'' + process.env.PATH'
         toolCallTimeoutMs: 600000
         failOnStartupError: false
     - id: plugin-ctxmode-writer
