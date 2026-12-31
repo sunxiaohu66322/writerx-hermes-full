@@ -16,12 +16,29 @@
           supportsStore: false
           supportsDeveloperRole: false
         models:
-          - id: writerx-free
-            name: WriterX Free Router
+          - id: kimi-k3.2-flash-wx
+            name: Kimi K3.2 Flash
             presentation: &ref_0
               sectionId: writerx-free
               sectionName: 免费模型
               sectionOrder: 0
+            contextWindow: 500000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
+            input:
+              - text
+              - image
+          - id: writerx-free
+            name: WriterX Free Router
+            presentation: *ref_0
             contextWindow: 1000000
             maxTokens: 64000
             reasoningEfforts:
@@ -81,6 +98,25 @@
             contextWindow: 272000
             maxTokens: 65335
             reasoningEfforts: false
+            input:
+              - text
+              - image
+          - id: deepseek-v4.1-flash-1214
+            name: DeepSeek V4.1 Flash 1214
+            presentation: *ref_0
+            contextWindow: 500000
+            maxTokens: 128000
+            reasoningEfforts:
+              'off': none
+              low: low
+              high: high
+              max: max
+            metadata:
+              writerx.reasoning.parameter: reasoning_effort
+              writerx.reasoning.label.off: 'Off'
+              writerx.reasoning.label.low: Low
+              writerx.reasoning.label.high: High
+              writerx.reasoning.label.max: Max
             input:
               - text
               - image
@@ -1516,8 +1552,12 @@
 - id: writerx-hub-limits
   config:
     hubOrigin: https://hub.writerx.top
-    updatedAt: '2026-12-30T16:01:13.049Z'
+    updatedAt: '2026-12-31T10:32:16.786Z'
     models:
+      - modelId: kimi-k3.2-flash-wx
+        hubMaxInputChars: 500000
+        modelContextTokens: 500000
+        modelMaxOutputTokens: 128000
       - modelId: writerx-free
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
@@ -1538,6 +1578,10 @@
         hubMaxInputChars: 272000
         modelContextTokens: 272000
         modelMaxOutputTokens: 65335
+      - modelId: deepseek-v4.1-flash-1214
+        hubMaxInputChars: 500000
+        modelContextTokens: 500000
+        modelMaxOutputTokens: 128000
       - modelId: deepseek-v4.1-flash-eco-1214
         hubMaxInputChars: 1000000
         modelContextTokens: 1000000
@@ -1636,8 +1680,8 @@
         modelMaxOutputTokens: 65535
 - id: agent-default-model
   config:
-    provider: polystrata-gemma4
-    model: gemma4-26b-uncensored
+    provider: openscale
+    model: deepseek/deepseek-v4.1-flash
 - id: ui-book-library
   name: '@writerx/dsh-client-ui-book-library'
   config:
@@ -1646,7 +1690,8 @@
     - id: armor-llm
       name: '@local/dsh-armor-llm'
       config:
-        file: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
+        file: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\profiles\hermes\plugins\armor-llm\armor.md
     - id: inkos-bridge
       name: '@local/dsh-inkos-bridge'
       config:
@@ -1747,7 +1792,8 @@
         timeoutMs: 20000
         inkosRoot: G:\Users\Administrator\Documents\deepseek-harness\default-workspace\_WriterX升级-阶段0.5-20261109\_iso\scene9136\_isobooks
         libraryRoot: F:\Users\Administrator\Documents\WriterX\作品
-        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\scene9136\state.json
+        stateFile: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\scene9136\state.json
         keepBackup: 10
 - id: web
   name: '@deepseek-ai/dsh-web'
@@ -1768,7 +1814,8 @@
     - id: graph-memory
       name: graph-memory/dsh
       config:
-        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\graph-memory\graph-memory.db
+        dbPath: F:\Users\Administrator\AppData\Roaming\WriterX
+          Hermes\dsh-home\graph-memory\graph-memory.db
         dbBusyTimeoutMs: 5000
         extractionEnabled: true
         recallEnabled: true
@@ -1802,7 +1849,8 @@
       config:
         id: redteam
         name: 红队模式
-        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 + 信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
+        description: 攻防演练模式：发送一个靶标单位名称即可拉起红队智能体。内置主会话 +
+          信息收集/资产梳理/漏洞发现/漏洞利用/内网渗透五个执行角色（并发最多 3 个），资产测绘落入 SQLite 资产库，技能库可自行配置。
         plugins:
           - id: persona
             name: '@deepseek-ai/dsh-persona'
@@ -2082,7 +2130,8 @@
         cwd: G:\Users\Administrator\Documents\WriterX
         env:
           CONTEXT_MODE_DATA_DIR: D:\DSH_Cache\context-mode-writer
-          PATH: !!js '''D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;'' + process.env.PATH'
+          PATH: !!js '''D:/Tools/git-mini/usr/bin;D:/Tools/git-mini/bin;'' +
+            process.env.PATH'
         toolCallTimeoutMs: 600000
         failOnStartupError: false
     - id: plugin-ctxmode-writer
@@ -2096,3 +2145,15 @@
         projectDir: G:\Users\Administrator\Documents\WriterX
         replaceTriggerBytes: 16384
         timeoutMs: 5000
+- insert:
+    - id: writerx-decompose
+      name: '@writerx/dsh-decompose'
+    - id: writerx-style-distill
+      name: '@writerx/dsh-style-distill'
+    - id: creation-diagnostics
+      name: '@writerx/dsh-hermes-presets/creation-diagnostics'
+    - id: ui-creation-tools
+      name: '@writerx/dsh-client-ui-creation-tools'
+- insert:
+    - id: writerx-tool-writing
+      name: '@writerx/dsh-tool-writing'

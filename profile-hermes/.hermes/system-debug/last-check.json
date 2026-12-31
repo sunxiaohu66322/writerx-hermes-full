@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T07:12:54.421Z",
+  "at": "2026-12-31T11:34:36.994Z",
   "checks": [
     {
       "name": "存在 DSH_HOME",
@@ -49,7 +49,7 @@
     {
       "name": "sampler.log 有记录",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-20T07:12:42.213Z\",\"route\":{\"provider\":\"openscale\",\"model\":\"deepseek/deepseek-v4.1-flash\"},\"hook\":\"llm/stream\",\"temperature\":0.6,\"ok\":true,\"via\":\""
+      "detail": "{\"at\":\"2026-12-31T11:33:49.245Z\",\"route\":{\"provider\":\"openscale\",\"model\":\"deepseek/deepseek-v4.1-flash\"},\"hook\":\"llm/stream\",\"temperature\":0.6,\"ok\":true,\"via\":\""
     },
     {
       "name": "sampler.log 有 llm/stream 行",
@@ -62,12 +62,12 @@
     {
       "name": "server.log 有 boot 行",
       "ok": true,
-      "detail": "[2026-12-20T06:37:19.176Z] boot build=1007 version=1.3.0 runtime=e33.4.11-b1 trial=false previous=none rollback=none"
+      "detail": "[2026-12-31T10:31:47.629Z] boot build=1007 version=1.3.0 runtime=e33.4.11-b1 trial=false previous=none rollback=none"
     },
     {
       "name": "server.log 有 CodeGraph MCP 行（提示而非报错）",
       "ok": true,
-      "detail": "[2026-12-20T07:07:56.895Z] [server:err] [CodeGraph MCP] File watcher active for H:\\Stable-Archive\\hermes-agents-panel — graph will auto-sync"
+      "detail": "[2026-12-31T10:34:18.267Z] [server:err] [CodeGraph MCP] No .codegraph/ at or above H:\\WriterXHermes\\app\\1007\\dsh\\node_modules\\@deepseek-ai: "
     },
     {
       "name": "3876 端口可连接",
