@@ -2145,3 +2145,6 @@
         projectDir: G:\Users\Administrator\Documents\WriterX
         replaceTriggerBytes: 16384
         timeoutMs: 5000
+- insert:
+    - id: writerx-tool-writing
+      name: '@writerx/dsh-tool-writing'
