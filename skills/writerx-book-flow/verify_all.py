@@ -19,7 +19,8 @@ except Exception:
     pass
 
 PY = sys.executable
-SKILLS = r"I:\DSHHome\skills"
+# 相对本脚本定位 skills 目录（writerx-book-flow 的上一级），不再写死 I:\DSHHome\skills
+SKILLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FLESH = os.path.join(SKILLS, "writerx-flesh-engine")
 # 副本产物仅用于「只读反例/正例」核对，不存在时相应项跳过
 COPY = (r"G:\Users\Administrator\Documents\WriterX\作品"

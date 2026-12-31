@@ -27,8 +27,8 @@ InkOS 的 `story/brief.md` / `story/current_focus.md` 是**全书单例**。写�
 ## 命令
 
 ```powershell
-$py = 'F:\Users\Administrator\AppData\Local\Programs\Python\Python313\python.exe'
-$f  = 'I:\DSHHome\skills\writerx-book-flow\flow.py'
+$py = 'C:\Python313\python.exe'   # WriterX 本机可用 Python；旧写的 F:\Users\...\AppData\Local\Programs\Python\Python313 在本机不存在
+$f  = 'F:\Users\Administrator\AppData\Roaming\WriterX Hermes\dsh-home\skills\writerx-book-flow\flow.py'
 
 & $py $f show  --book <书目录> --ch 2          # 看本章解析出什么（不写文件）
 & $py $f build --book <书目录> --ch 2          # 生成本章三件套

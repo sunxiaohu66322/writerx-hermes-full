@@ -407,12 +407,12 @@
   skills/system-debug/SKILL.md                                                 4000 B
   skills/system-debug/syscheck.mjs                                             4139 B
   skills/thunder-download/SKILL.md                                             5802 B
-  skills/writerx-book-flow/SKILL.md                                           10424 B
+  skills/writerx-book-flow/SKILL.md                                           10542 B
   skills/writerx-book-flow/flow.py                                            24968 B
-  skills/writerx-book-flow/scene_link.py                                      20427 B
+  skills/writerx-book-flow/scene_link.py                                      20506 B
   skills/writerx-book-flow/switch.py                                           7420 B
-  skills/writerx-book-flow/verify_all.last.json                                2938 B
-  skills/writerx-book-flow/verify_all.py                                       4809 B
+  skills/writerx-book-flow/verify_all.last.json                                2834 B
+  skills/writerx-book-flow/verify_all.py                                       4955 B
   skills/writerx-flesh-engine/SKILL.md                                        11757 B
   skills/writerx-flesh-engine/adapter.py                                      12202 B
   skills/writerx-flesh-engine/backend/age_anchor.py                           48082 B

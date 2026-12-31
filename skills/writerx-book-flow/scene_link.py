@@ -56,7 +56,8 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 
 ENGINE_PY = os.environ.get(
     "SCENE_ENGINE_PY",
-    r"I:\DSHHome\skills\writerx-scene-engine\服务\服务.py")
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                 "writerx-scene-engine", "服务", "服务.py"))
 
 BEGIN = "<!-- SCENE-DERIVE-BEGIN"
 END = "<!-- SCENE-DERIVE-END -->"
