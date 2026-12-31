@@ -2145,15 +2145,3 @@
         projectDir: G:\Users\Administrator\Documents\WriterX
         replaceTriggerBytes: 16384
         timeoutMs: 5000
-- insert:
-    - id: writerx-decompose
-      name: '@writerx/dsh-decompose'
-    - id: writerx-style-distill
-      name: '@writerx/dsh-style-distill'
-    - id: creation-diagnostics
-      name: '@writerx/dsh-hermes-presets/creation-diagnostics'
-    - id: ui-creation-tools
-      name: '@writerx/dsh-client-ui-creation-tools'
-- insert:
-    - id: writerx-tool-writing
-      name: '@writerx/dsh-tool-writing'
