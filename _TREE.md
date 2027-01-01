@@ -1,7 +1,7 @@
 # 文件全量清单（_TREE.md）
 
 > 本文件由同步引擎自动生成，给外部 AI 一次读全结构。
-> 仓库：sunxiaohu66322/writerx-hermes-full · 文件数：480 · 总大小：12.0 MB
+> 仓库：sunxiaohu66322/writerx-hermes-full · 文件数：481 · 总大小：12.0 MB
 
 ```text
 
@@ -410,6 +410,7 @@
   skills/writerx-book-flow/SKILL.md                                           10542 B
   skills/writerx-book-flow/flow.py                                            24968 B
   skills/writerx-book-flow/scene_link.py                                      20506 B
+  skills/writerx-book-flow/seed_import.py                                     18428 B
   skills/writerx-book-flow/switch.py                                           7420 B
   skills/writerx-book-flow/verify_all.last.json                                2834 B
   skills/writerx-book-flow/verify_all.py                                       4955 B
